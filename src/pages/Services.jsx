@@ -5,7 +5,7 @@ import "./Services.css";
 const paths = [
   {
     name: "Establish Your Digital Foundation",
-    price: "From $1,500",
+    price: "From $3,500",
     unit: "website project • monthly plan available",
     tagline: "Launch a professional customer experience without paying for technology you do not need.",
     features: ["Focused 3–5 page website", "AI-assisted build with professional UI/UX refinement", "Foundational SEO, analytics, and lead capture", "Mobile, accessibility, performance, and launch QA"],
@@ -29,7 +29,7 @@ const paths = [
 const websiteOptions = [
   {
     name: "Website Project",
-    price: "From $1,500",
+    price: "From $3,500",
     unit: "upfront project investment",
     tagline: "A focused website build for businesses that prefer to invest upfront and choose ongoing support separately.",
     features: ["Professional 3–5 page website", "Foundational SEO, analytics, and lead capture", "Mobile, accessibility, performance, and launch QA", "Optional Care & Optimization after launch"],
