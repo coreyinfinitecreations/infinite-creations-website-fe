@@ -628,3 +628,23 @@
   align-self: center;
   margin: 0;
 }
+
+/* Website security card */
+.cd-sec { gap: 20px; }
+.cd-sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; }
+.cd-sec-score { flex: 0 0 72px; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: #fff; background: #94a3b8; }
+.cd-sec-secure { background: #1e7e34; } .cd-sec-attention { background: #d98e04; } .cd-sec-at_risk { background: #cc3333; }
+.cd-sec-title { flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cd-sec-title strong { font-size: 20px; color: #000; } .cd-sec-title span { font-size: 14px; color: #666; }
+.cd-sec-scan { min-height: 44px; padding: 0 24px; border-radius: 50px; border: 0; background: linear-gradient(135deg, #ff4444, #cc3333); color: #fff; font-weight: 600; font-size: 14px; cursor: pointer; }
+.cd-sec-scan:disabled { opacity: .6; cursor: default; }
+.cd-sec-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cd-sec-group { border: 1px solid #e9ecef; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cd-sec-group h4 { margin: 0; font-size: 16px; color: #000; } .cd-sec-group p { margin: 0 0 8px; font-size: 13px; color: #666; }
+.cd-sec-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.cd-sec-group li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid #e9ecef; }
+.cd-sec-group li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cd-sec-group li strong { font-size: 14px; color: #000; } .cd-sec-group li span:not(.cd-sec-icon) { font-size: 13px; color: #666; }
+.cd-sec-icon { flex: 0 0 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #fff; }
+.cd-sec-i-pass { background: #1e7e34; } .cd-sec-i-warn { background: #d98e04; } .cd-sec-i-fail { background: #cc3333; } .cd-sec-i-info { background: #94a3b8; }
+.cd-sec-foot { margin: 0; font-size: 13px; color: #666; }
