@@ -289,6 +289,7 @@ function SecurityCard({ security, onScan, busy, readOnly }) {
           <strong>{SEC_HEADLINE[status] || SEC_HEADLINE.unknown}</strong>
           <span>{checked ? `Last scanned ${checked}. We scan automatically every week.` : 'Your first scan will run soon. You can also scan now.'}</span>
         </div>
+        {readOnly && <span className="cd-sec-note">Clients see a Scan now button here.</span>}
         {!readOnly && (
           <button className="cd-sec-scan" disabled={busy} onClick={onScan}>
             {busy ? 'Scanning…' : 'Scan now'}
