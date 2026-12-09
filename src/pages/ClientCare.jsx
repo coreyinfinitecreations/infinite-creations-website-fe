@@ -16,8 +16,50 @@ const day = (value) =>
 
 const num = (value) => (value == null ? '—' : Math.round(value).toLocaleString('en-US'));
 const secs = (ms) => (ms == null ? '—' : `${(ms / 1000).toFixed(1)} s`);
-const change = (value, suffix = 'vs last month') =>
-  value == null ? null : `${value >= 0 ? '▲' : '▼'} ${Math.abs(value)}% ${suffix}`;
+// Modern outline arrows: up points to the top right, down to the bottom right.
+function Arrow({ dir }) {
+  return (
+    <svg
+      className="cd-arrow"
+      width="12"
+      height="12"
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {dir === 'up' ? (
+        <path d="M3 9 9 3M4.5 3H9v4.5" />
+      ) : (
+        <path d="M3 3 9 9M9 4.5V9H4.5" />
+      )}
+    </svg>
+  );
+}
+// Arrow and figure in a pill: green when the change is good, red when it is not.
+function Trend({ dir, good, children }) {
+  return (
+    <span className={`cd-trend ${good ? 'cd-trend-good' : 'cd-trend-bad'}`}>
+      <Arrow dir={dir} />
+      {children}
+    </span>
+  );
+}
+const change = (value, suffix = 'vs last month', lowerIsBetter = false) =>
+  value == null ? null : (
+    <>
+      <Trend
+        dir={value >= 0 ? 'up' : 'down'}
+        good={lowerIsBetter ? value <= 0 : value >= 0}
+      >
+        {Math.abs(value)}%
+      </Trend>{' '}
+      {suffix && <span className="cd-trend-text">{suffix}</span>}
+    </>
+  );
 const turnaround = (days) =>
   days == null ? '—' : days < 0.5 ? 'Same day' : `${Math.round(days * 10) / 10} day${days === 1 ? '' : 's'}`;
 const hours = (value) => (value == null ? '—' : `${Math.round(value * 10) / 10} hrs`);
@@ -224,15 +266,23 @@ export function CarePanel({ care, onMonth, busy }) {
   const vitalTile = (label, k, format, lowerIsBetter) => {
     const { now, before } = v[k];
     const better = now != null && before != null && (lowerIsBetter ? now < before : now > before);
-    const worse = now != null && before != null && (lowerIsBetter ? now > before : now < before);
     return (
       <div className="cd-vital" key={label}>
         <span className="cd-label">{label}</span>
         <strong>{now == null ? '—' : format(now)}</strong>
-        <span className={better ? 'cd-up' : worse ? 'cd-down' : 'cd-neutral'}>
-          {before == null || now == null
-            ? 'No prior month yet'
-            : `${now === before ? '—' : now < before ? '▼' : '▲'} from ${format(before)}`}
+        <span className="cd-vital-note">
+          {before == null || now == null ? (
+            'No prior month yet'
+          ) : now === before ? (
+            <span className="cd-trend-text">No change from {format(before)}</span>
+          ) : (
+            <>
+              <Trend dir={now < before ? 'down' : 'up'} good={better}>
+                {Math.abs(Math.round(((now - before) / before) * 100))}%
+              </Trend>{' '}
+              <span className="cd-trend-text">from {format(before)}</span>
+            </>
+          )}
         </span>
       </div>
     );
@@ -261,7 +311,7 @@ export function CarePanel({ care, onMonth, busy }) {
             <Kpi label="Website uptime" value={u.percent == null ? '—' : `${u.percent}%`} note={`${u.failedChecks} failed check${u.failedChecks === 1 ? '' : 's'}`} />
             <Kpi label="Updates applied" value={rep.updates.length} note={`${rep.updates.filter((x) => x.kind === 'security').length === 1 ? '1 security patch' : `${rep.updates.filter((x) => x.kind === 'security').length} security patches`}`} />
             <Kpi label="Change requests" value={w.requested ? `${w.completed} / ${w.requested}` : '—'} note={w.requested && w.completed === w.requested ? 'All completed' : 'Completed'} tone={w.requested && w.completed === w.requested ? 'up' : 'neutral'} />
-            <Kpi label="Mobile speed score" value={v.performance.now == null ? '—' : Math.round(v.performance.now)} note={v.performance.before != null && v.performance.now != null ? change(Math.round(((v.performance.now - v.performance.before) / v.performance.before) * 100), 'vs last month') : null} tone="up" />
+            <Kpi label="Mobile speed score" value={v.performance.now == null ? '—' : Math.round(v.performance.now)} note={v.performance.before != null && v.performance.now != null ? change(Math.round(((v.performance.now - v.performance.before) / v.performance.before) * 100), 'vs last month') : null} tone={v.performance.now < v.performance.before ? 'down' : 'up'} />
             <Kpi label="Avg. turnaround" value={turnaround(w.avgTurnaroundDays)} />
             <Kpi label="Avg. first response" value={hours(w.firstResponseHours)} note="Business hours" />
           </section>
