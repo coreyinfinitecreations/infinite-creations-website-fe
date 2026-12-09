@@ -551,6 +551,22 @@ export default function ClientPortal() {
           care={care}
           busy={busy}
           onMonth={(m) => run(() => loadCare(m))}
+          readOnly={!!workspace.user.viewAs}
+          onTalk={async (rec) => {
+            let sent = false;
+            await run(async () => {
+              await api('ticket', {
+                project_id: '',
+                subject: `Let's talk: ${rec.title}`.slice(0, 200),
+                description: `I'd like to talk about the recommendation "${rec.title}" on my Care & Optimization page. Please reach out when you have a moment.`,
+                priority: 'normal',
+              });
+              await refresh();
+              setMessage("Thanks! We've let our team know you'd like to talk.");
+              sent = true;
+            });
+            return sent;
+          }}
         />
       )}
       {tab === 'projects' && (
