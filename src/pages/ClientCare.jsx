@@ -377,9 +377,6 @@ export function CarePanel({ care, onMonth, busy }) {
                     {vitalTile('Response to taps', 'inpMs', (n) => `${Math.round(n)} ms`, true)}
                     {vitalTile('Layout shift', 'cls', (n) => Number(n).toFixed(2), true)}
                   </div>
-                  <p className="cd-foot">
-                    Measured with Google PageSpeed Insights across {v.pages} page{v.pages === 1 ? '' : 's'} of your website.
-                  </p>
                 </>
               ) : (
                 <Empty>Speed results appear here once your first test has run.</Empty>
