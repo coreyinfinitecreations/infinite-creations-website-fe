@@ -397,7 +397,25 @@ export function CarePanel({ care, onMonth, busy, onTalk, onScan, readOnly }) {
                       {rep.health.map((h) => (
                         <li key={h.label}>
                           <span>{h.label}</span>
-                          <strong>{h.value}</strong>
+                          <strong>
+                            {h.value}
+                            {h.details?.length ? (
+                              <span className="cd-info" tabIndex={0} aria-label={`${h.label} details`}>
+                                <span className="cd-info-icon" aria-hidden="true">i</span>
+                                <span className="cd-info-pop" role="tooltip">
+                                  {h.details.map((d) => (
+                                    <span key={d.label} className={d.ok ? 'cd-info-ok' : 'cd-info-warn'}>
+                                      <b>{d.ok ? '✓' : '!'}</b>
+                                      <span>
+                                        {d.label}
+                                        <em>{d.ok ? 'In place' : 'Needs attention'}. {d.note}</em>
+                                      </span>
+                                    </span>
+                                  ))}
+                                </span>
+                              </span>
+                            ) : null}
+                          </strong>
                         </li>
                       ))}
                     </ul>
