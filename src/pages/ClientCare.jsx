@@ -380,11 +380,9 @@ export function CarePanel({ care, onMonth, busy }) {
                     {rep.hoursUsed} hrs{rep.includedHours ? ` of ${rep.includedHours}` : ''}
                   </b>
                 </div>
-                {rep.includedHours ? (
-                  <div className="cd-track" role="img" aria-label="Change time used this month">
-                    <i style={{ width: `${Math.min(100, Math.round((rep.hoursUsed / rep.includedHours) * 100))}%` }} />
-                  </div>
-                ) : null}
+                <div className="cd-track" role="img" aria-label="Change time used this month">
+                  <i style={{ width: `${rep.includedHours ? Math.min(100, Math.round((rep.hoursUsed / rep.includedHours) * 100)) : 0}%` }} />
+                </div>
               </div>
             </div>
             {w.rows.length ? (
