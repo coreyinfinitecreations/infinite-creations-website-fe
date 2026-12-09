@@ -596,3 +596,32 @@
 .cd-trend-bad { color: #cc3333; background: #ffecec; }
 .cd-trend-text { font-size: 12px; font-weight: 500; color: #666; }
 .cd-note, .cd-vital-note { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+/* Dropdowns: custom arrow with space to its right, never touching the edge. */
+.client-portal select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  background-color: #fafafa;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%23374151' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+}
+.client-portal .cd-period {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.client-portal .cd-period select {
+  width: auto;
+  background-color: #fff;
+}
+.client-portal .cd-head-side {
+  align-items: center;
+}
+.client-portal .cd-head-side .cd-pill {
+  align-self: center;
+  margin: 0;
+}
