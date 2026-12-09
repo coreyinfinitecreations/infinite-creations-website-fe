@@ -666,3 +666,6 @@ button[data-loading='true']:disabled { opacity: .85; cursor: progress; }
 @keyframes button-spin { to { transform: rotate(360deg); } }
 
 .cd-sec-note { font-size: 13px; color: #666; max-width: 180px; }
+
+.cd-pill svg { vertical-align: -2px; margin-right: 4px; }
+.cd-sec-icon svg, .cd-info-pop b svg { display: block; }
