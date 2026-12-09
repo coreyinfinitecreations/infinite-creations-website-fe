@@ -23,6 +23,15 @@ const money = (amount, currency) =>
         }).resolvedOptions().maximumFractionDigits
   );
 const status = (value) => value.replaceAll('_', ' ');
+const invoiceStatus = (invoice) => {
+  if (invoice.status === 'void') return 'Canceled';
+  if (invoice.status === 'uncollectible') return 'Written off';
+  if (invoice.amount_refunded > 0)
+    return invoice.amount_refunded >= invoice.total
+      ? 'Refunded'
+      : 'Partially refunded';
+  return status(invoice.status);
+};
 const firstName = (value) => value?.trim().split(/\s+/)[0] || '';
 const portalTabs = ['projects', 'invoices', 'payments', 'support', 'account'];
 const requestedTab = (search) => {
@@ -566,7 +575,15 @@ export default function ClientPortal() {
                       <small>{invoice.description}</small>
                     </td>
                     <td>{money(invoice.total, invoice.currency)}</td>
-                    <td>{status(invoice.status)}</td>
+                    <td>
+                      {invoiceStatus(invoice)}
+                      {invoice.amount_refunded > 0 && (
+                        <small>
+                          {money(invoice.amount_refunded, invoice.currency)}{' '}
+                          refunded
+                        </small>
+                      )}
+                    </td>
                     <td>
                       {invoice.due_at
                         ? date(invoice.due_at)
