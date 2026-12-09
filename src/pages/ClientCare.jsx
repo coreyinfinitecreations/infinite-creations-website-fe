@@ -270,7 +270,19 @@ const SEC_GROUPS = [
   { key: 'vulnerabilities', title: 'Vulnerabilities', note: 'Checks for weak settings and out-of-date code.' },
   { key: 'trust', title: 'Web trust', note: 'Checks your certificate, domain and email protection.' },
 ];
-const SEC_ICON = { pass: '✓', warn: '!', fail: '✕' };
+// Flat status glyphs drawn as SVG so they stay crisp and match the portal's style.
+const GLYPHS = {
+  pass: <path d="M5.5 12.5l4.2 4.2L18.5 8" />,
+  warn: <path d="M12 6.5v7M12 17.5h.01" />,
+  fail: <path d="M8 8l8 8M16 8l-8 8" />,
+};
+function StatusGlyph({ kind, size = 14 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {GLYPHS[kind] || GLYPHS.warn}
+    </svg>
+  );
+}
 
 // The security score card: an overall result, then the checks grouped as malware, vulnerabilities and trust.
 function SecurityCard({ security, onScan, busy, readOnly }) {
@@ -308,7 +320,9 @@ function SecurityCard({ security, onScan, busy, readOnly }) {
                 <ul>
                   {list.map((r) => (
                     <li key={r.id}>
-                      <span className={`cd-sec-icon cd-sec-i-${r.status}`} aria-hidden="true">{SEC_ICON[r.status] || '•'}</span>
+                      <span className={`cd-sec-icon cd-sec-i-${r.status}`} aria-hidden="true">
+                        <StatusGlyph kind={r.status} />
+                      </span>
                       <div>
                         <strong>{r.label}</strong>
                         <span>{r.detail}</span>
@@ -369,7 +383,13 @@ export function CarePanel({ care, onMonth, busy, onTalk, onScan, readOnly }) {
         <div className="cd-head-side">
           {u?.up != null && (
             <span className={`cd-pill ${u.up ? 'cd-pill-ok' : 'cd-pill-bad'}`}>
-              {u.up ? '✓ Website is online' : 'Website is having trouble'}
+              {u.up ? (
+                <>
+                  <StatusGlyph kind="pass" size={14} /> Website is online
+                </>
+              ) : (
+                'Website is having trouble'
+              )}
             </span>
           )}
           <Period care={care} onMonth={onMonth} busy={busy} />
@@ -406,7 +426,7 @@ export function CarePanel({ care, onMonth, busy, onTalk, onScan, readOnly }) {
                                 <span className="cd-info-pop" role="tooltip">
                                   {h.details.map((d) => (
                                     <span key={d.label} className={d.ok ? 'cd-info-ok' : 'cd-info-warn'}>
-                                      <b>{d.ok ? '✓' : '!'}</b>
+                                      <b><StatusGlyph kind={d.ok ? 'pass' : 'warn'} size={12} /></b>
                                       <span>
                                         {d.label}
                                         <em>{d.ok ? 'In place' : 'Needs attention'}. {d.note}</em>
