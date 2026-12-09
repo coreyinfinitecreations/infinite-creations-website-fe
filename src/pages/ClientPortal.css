@@ -496,3 +496,17 @@
 }
 .portal-due-invoices { margin-bottom: 26px; }
 .portal-method { flex-wrap: wrap; }
+
+.portal-view-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: 9px;
+  background: #fff4e0;
+  border: 1px solid #f0c577;
+  color: #6b4200;
+  font-size: 0.95rem;
+}
