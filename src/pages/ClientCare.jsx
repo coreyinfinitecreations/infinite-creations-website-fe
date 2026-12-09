@@ -316,7 +316,7 @@ export function CarePanel({ care, onMonth, busy }) {
             <Kpi label="Avg. first response" value={hours(w.firstResponseHours)} note="Business hours" />
           </section>
 
-          {(rep.health.length > 0 || rep.updates.length > 0) && (
+          {(
             <>
               <h3 className="cd-section">Hosting, updates, backups &amp; monitoring</h3>
               <section className="cd-row">
