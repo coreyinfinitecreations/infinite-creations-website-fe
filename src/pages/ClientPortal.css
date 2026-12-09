@@ -660,3 +660,7 @@
 .cd-info-pop em { font-style: normal; font-weight: 400; color: #cbd5e1; }
 .cd-info-pop b { flex: 0 0 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
 .cd-info-ok b { background: #1e7e34; } .cd-info-warn b { background: #d98e04; }
+/* Spinner on the button that started the work */
+button[data-loading='true']::before { content: ''; display: inline-block; flex: none; width: 14px; height: 14px; margin-right: 8px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: button-spin .7s linear infinite; }
+button[data-loading='true']:disabled { opacity: .85; cursor: progress; }
+@keyframes button-spin { to { transform: rotate(360deg); } }
