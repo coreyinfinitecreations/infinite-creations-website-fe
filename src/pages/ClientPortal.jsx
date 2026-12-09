@@ -552,6 +552,13 @@ export default function ClientPortal() {
           busy={busy}
           onMonth={(m) => run(() => loadCare(m))}
           readOnly={!!workspace.user.viewAs}
+          onScan={() =>
+            run(async () => {
+              await api('securityScan');
+              await loadCare(care?.month);
+              setMessage('Your security scan is up to date.');
+            })
+          }
           onTalk={async (rec) => {
             let sent = false;
             await run(async () => {

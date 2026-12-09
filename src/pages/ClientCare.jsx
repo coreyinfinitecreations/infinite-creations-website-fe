@@ -258,7 +258,76 @@ export function OverviewPanel({ care, workspace, go, onMonth, busy }) {
   );
 }
 
-export function CarePanel({ care, onMonth, busy, onTalk, readOnly }) {
+
+const SEC_HEADLINE = {
+  secure: 'Your website looks secure',
+  attention: 'A few things to improve',
+  at_risk: 'Needs attention',
+  unknown: 'Not scanned yet',
+};
+const SEC_GROUPS = [
+  { key: 'malware', title: 'Malware & blacklists', note: 'Checks for hacked code and warnings from Google.' },
+  { key: 'vulnerabilities', title: 'Vulnerabilities', note: 'Checks for weak settings and out-of-date code.' },
+  { key: 'trust', title: 'Web trust', note: 'Checks your certificate, domain and email protection.' },
+];
+const SEC_ICON = { pass: '✓', warn: '!', fail: '✕' };
+
+// The security score card: an overall result, then the checks grouped as malware, vulnerabilities and trust.
+function SecurityCard({ security, onScan, busy, readOnly }) {
+  const status = security?.status || 'unknown';
+  const rows = security?.results || [];
+  const checked = security?.lastRunAt
+    ? new Date(security.lastRunAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+    : null;
+  return (
+    <section className="cd-card cd-sec">
+      <div className="cd-sec-head">
+        <div className={`cd-sec-score cd-sec-${status}`} aria-label={security?.score != null ? `Security score ${security.score} out of 100` : 'No score yet'}>
+          {security?.score != null ? security.score : '–'}
+        </div>
+        <div className="cd-sec-title">
+          <strong>{SEC_HEADLINE[status] || SEC_HEADLINE.unknown}</strong>
+          <span>{checked ? `Last scanned ${checked}. We scan automatically every week.` : 'Your first scan will run soon. You can also scan now.'}</span>
+        </div>
+        {!readOnly && (
+          <button className="cd-sec-scan" disabled={busy} onClick={onScan}>
+            {busy ? 'Scanning…' : 'Scan now'}
+          </button>
+        )}
+      </div>
+      {rows.length ? (
+        <div className="cd-sec-groups">
+          {SEC_GROUPS.map((g) => {
+            const list = rows.filter((r) => r.group === g.key);
+            if (!list.length) return null;
+            return (
+              <div className="cd-sec-group" key={g.key}>
+                <h4>{g.title}</h4>
+                <p>{g.note}</p>
+                <ul>
+                  {list.map((r) => (
+                    <li key={r.id}>
+                      <span className={`cd-sec-icon cd-sec-i-${r.status}`} aria-hidden="true">{SEC_ICON[r.status] || '•'}</span>
+                      <div>
+                        <strong>{r.label}</strong>
+                        <span>{r.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        <Empty>Results will appear here after the first scan.</Empty>
+      )}
+      <p className="cd-sec-foot">These checks look at your public website from the outside. They don't read the files on your server.</p>
+    </section>
+  );
+}
+
+export function CarePanel({ care, onMonth, busy, onTalk, onScan, readOnly }) {
   const [talked, setTalked] = useState(false);
   const v = care?.vitals;
   const w = care?.work;
@@ -362,6 +431,9 @@ export function CarePanel({ care, onMonth, busy, onTalk, readOnly }) {
               </section>
             </>
           )}
+
+          <h3 className="cd-section">Website security</h3>
+          <SecurityCard security={rep.security} onScan={onScan} busy={busy} readOnly={readOnly} />
 
           <h3 className="cd-section">Content &amp; configuration changes</h3>
           <section className="cd-card">
