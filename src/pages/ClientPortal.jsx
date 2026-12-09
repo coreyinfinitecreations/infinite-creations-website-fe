@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import './ClientPortal.css';
+import { OverviewPanel, CarePanel, PlanPanel } from './ClientCare';
 import { api } from '../lib/clientApi';
 
 const date = (value) =>
@@ -24,10 +25,10 @@ const money = (amount, currency) =>
   );
 const status = (value) => value.replaceAll('_', ' ');
 const firstName = (value) => value?.trim().split(/\s+/)[0] || '';
-const portalTabs = ['projects', 'invoices', 'payments', 'support', 'account'];
+const portalTabs = ['overview', 'care', 'projects', 'invoices', 'payments', 'support', 'account'];
 const requestedTab = (search) => {
   const value = new URLSearchParams(search).get('tab');
-  return portalTabs.includes(value) ? value : 'projects';
+  return portalTabs.includes(value) ? value : 'overview';
 };
 
 // Greeting helpers: "Welcome" for first-timers, "Welcome back[, name]" for
@@ -112,12 +113,14 @@ export default function ClientPortal() {
       setWorkspace(null);
       setRecoveryUser(null);
       setBilling(null);
+      setCare(null);
       setReplies([]);
       setTicket(null);
     };
     window.addEventListener('client-signed-out', clear);
     return () => window.removeEventListener('client-signed-out', clear);
   }, []);
+  const [care, setCare] = useState(null);
   const [billing, setBilling] = useState(null);
   const [billingLoading, setBillingLoading] = useState(false);
   const [method, setMethod] = useState('');
@@ -127,6 +130,11 @@ export default function ClientPortal() {
   const recovering = useRef(null);
   const workspaceIdentity =
     workspace?.user?.id || workspace?.user?.email || '';
+
+  useEffect(() => {
+    if (!workspaceIdentity) return;
+    loadCare().catch(() => setCare(null));
+  }, [workspaceIdentity]);
 
   useEffect(() => {
     const next = requestedTab(location.search);
@@ -164,6 +172,11 @@ export default function ClientPortal() {
     const data = await api('workspace');
     if (generation === authGeneration.current) setWorkspace(data);
     return data;
+  }
+  async function loadCare() {
+    const generation = authGeneration.current;
+    const value = await api('care');
+    if (generation === authGeneration.current) setCare(value);
   }
   async function loadBilling() {
     setBillingLoading(true);
@@ -458,7 +471,7 @@ export default function ClientPortal() {
               setBilling(null);
               setTicket(null);
               setReplies([]);
-              setTab('projects');
+              setTab('overview');
               if (supportView) {
                 // Leave the support view: close this tab, or go back to the manage app.
                 window.close();
@@ -475,7 +488,7 @@ export default function ClientPortal() {
         </button>
       </header>
       <nav className="portal-tabs" aria-label="Your account">
-        {['projects', 'invoices', 'payments', 'support', 'account'].map(
+        {portalTabs.map(
           (item) => (
             <button
               key={item}
@@ -490,12 +503,25 @@ export default function ClientPortal() {
             >
               {item === 'support'
                 ? 'Support tickets'
+                : item === 'care'
+                ? 'Care & Optimization'
                 : item[0].toUpperCase() + item.slice(1)}
             </button>
           )
         )}
       </nav>
       {notices}
+      {tab === 'overview' && (
+        <OverviewPanel
+          care={care}
+          workspace={workspace}
+          go={(next) => {
+            setTab(next);
+            if (next === 'payments') run(loadBilling);
+          }}
+        />
+      )}
+      {tab === 'care' && <CarePanel care={care} />}
       {tab === 'projects' && (
         <>
           <div className="portal-section-heading">
@@ -966,6 +992,7 @@ export default function ClientPortal() {
         <section className="portal-card portal-account">
           <h2>Your account</h2>
           <p>{workspace.user.email}</p>
+          <PlanPanel care={care} busy={busy} run={run} reload={loadCare} />
           <h3 id="profile">Profile and business information</h3>
           <form
             key={workspace.clients[0]?.updated_at || workspace.clients[0]?.name}
