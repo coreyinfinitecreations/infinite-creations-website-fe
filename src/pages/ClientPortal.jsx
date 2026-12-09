@@ -225,7 +225,7 @@ export default function ClientPortal() {
       } else {
         const session = await api('session');
         const data = session ? await api('workspace') : null;
-        if (data) rememberClient(data);
+        if (data && !data.user?.viewAs) rememberClient(data);
         if (alive && generation === authGeneration.current) setWorkspace(data);
       }
     };
@@ -433,6 +433,15 @@ export default function ClientPortal() {
 
   return (
     <section className="client-portal">
+      {workspace.user.viewAs && (
+        <div className="portal-view-banner" role="status">
+          <strong>Support view</strong>
+          <span>
+            You are viewing {workspace.clients[0]?.name || 'this client'}’s portal as{' '}
+            {workspace.user.viewAs.adminName}. It is read-only and ends after 30 minutes.
+          </span>
+        </div>
+      )}
       <header className="portal-heading">
         <div>
           <span className="portal-eyebrow">YOUR CLIENT SPACE</span>
@@ -443,17 +452,26 @@ export default function ClientPortal() {
           disabled={busy}
           onClick={() =>
             run(async () => {
+              const supportView = !!workspace.user.viewAs;
               await api('logout');
               setWorkspace(null);
               setBilling(null);
               setTicket(null);
               setReplies([]);
               setTab('projects');
+              if (supportView) {
+                // Leave the support view: close this tab, or go back to the manage app.
+                window.close();
+                window.location.assign(
+                  import.meta.env.VITE_MANAGE_URL || 'https://manage.infinitecreations.io/'
+                );
+                return;
+              }
               navigate('/client/login');
             })
           }
         >
-          Sign out
+          {workspace.user.viewAs ? 'Exit support view' : 'Sign out'}
         </button>
       </header>
       <nav className="portal-tabs" aria-label="Your account">
