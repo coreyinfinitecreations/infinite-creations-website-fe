@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import './ClientPortal.css';
 import { OverviewPanel, CarePanel, PlanPanel } from './ClientCare';
 import { api } from '../lib/clientApi';
+import { installButtonSpinners } from '../lib/buttonSpinner';
 
 const date = (value) =>
   value
@@ -104,6 +105,7 @@ const paymentMethodLabel = (method) => {
 };
 
 export default function ClientPortal() {
+  useEffect(() => installButtonSpinners(), []);
   const location = useLocation();
   const navigate = useNavigate();
   const recovery = location.pathname.endsWith('/reset-password');
