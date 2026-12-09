@@ -551,6 +551,17 @@ export default function ClientPortal() {
           care={care}
           busy={busy}
           onMonth={(m) => run(() => loadCare(m))}
+          readOnly={!!workspace.user.viewAs}
+          onTalk={async (rec) => {
+            let sent = false;
+            await run(async () => {
+              await api('talk', { title: rec.title });
+              await refresh();
+              setMessage("Thanks! We've let our team know you'd like to talk.");
+              sent = true;
+            });
+            return sent;
+          }}
         />
       )}
       {tab === 'projects' && (

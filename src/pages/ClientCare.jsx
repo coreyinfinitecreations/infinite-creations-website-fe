@@ -258,7 +258,8 @@ export function OverviewPanel({ care, workspace, go, onMonth, busy }) {
   );
 }
 
-export function CarePanel({ care, onMonth, busy }) {
+export function CarePanel({ care, onMonth, busy, onTalk, readOnly }) {
+  const [talked, setTalked] = useState(false);
   const v = care?.vitals;
   const w = care?.work;
   const u = care?.uptime;
@@ -470,7 +471,19 @@ export function CarePanel({ care, onMonth, busy }) {
                 <span className="cd-eyebrow-dark">Recommendation</span>
                 <h3>{rep.recommendation.title}</h3>
                 {rep.recommendation.body && <p>{rep.recommendation.body}</p>}
-                <a href="mailto:corey@coreyowens.com">{rep.recommendation.button_label}</a>
+                {talked ? (
+                  <span className="cd-talk-sent">Request sent — we'll be in touch soon.</span>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busy || readOnly}
+                    onClick={async () => {
+                      if (await onTalk(rep.recommendation)) setTalked(true);
+                    }}
+                  >
+                    {rep.recommendation.button_label}
+                  </button>
+                )}
               </div>
             )}
           </section>
