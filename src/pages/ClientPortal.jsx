@@ -35,6 +35,7 @@ const invoiceStatus = (invoice) => {
 };
 const firstName = (value) => value?.trim().split(/\s+/)[0] || '';
 const portalTabs = ['overview', 'care', 'projects', 'invoices', 'payments', 'support', 'account'];
+const careTabs = ['overview', 'care'];
 const requestedTab = (search) => {
   const value = new URLSearchParams(search).get('tab');
   return portalTabs.includes(value) ? value : 'overview';
@@ -139,6 +140,14 @@ export default function ClientPortal() {
   const recovering = useRef(null);
   const workspaceIdentity =
     workspace?.user?.id || workspace?.user?.email || '';
+  // Overview and Care & Optimization belong to plans that include Care.
+  const hasCare = !!care?.plan?.includes_care;
+  const visibleTabs = portalTabs.filter(
+    (item) => !careTabs.includes(item) || hasCare
+  );
+  useEffect(() => {
+    if (care && !hasCare && careTabs.includes(tab)) setTab('projects');
+  }, [care, hasCare, tab]);
 
   useEffect(() => {
     if (!workspaceIdentity) return;
@@ -182,9 +191,9 @@ export default function ClientPortal() {
     if (generation === authGeneration.current) setWorkspace(data);
     return data;
   }
-  async function loadCare() {
+  async function loadCare(month) {
     const generation = authGeneration.current;
-    const value = await api('care');
+    const value = await api('care', month ? { month } : undefined);
     if (generation === authGeneration.current) setCare(value);
   }
   async function loadBilling() {
@@ -497,7 +506,7 @@ export default function ClientPortal() {
         </button>
       </header>
       <nav className="portal-tabs" aria-label="Your account">
-        {portalTabs.map(
+        {visibleTabs.map(
           (item) => (
             <button
               key={item}
@@ -520,8 +529,15 @@ export default function ClientPortal() {
         )}
       </nav>
       {notices}
-      {tab === 'overview' && (
+      {careTabs.includes(tab) && !care && (
+        <p role="status" className="portal-empty">
+          Loading your dashboard…
+        </p>
+      )}
+      {tab === 'overview' && hasCare && (
         <OverviewPanel
+          busy={busy}
+          onMonth={(m) => run(() => loadCare(m))}
           care={care}
           workspace={workspace}
           go={(next) => {
@@ -530,7 +546,13 @@ export default function ClientPortal() {
           }}
         />
       )}
-      {tab === 'care' && <CarePanel care={care} />}
+      {tab === 'care' && hasCare && (
+        <CarePanel
+          care={care}
+          busy={busy}
+          onMonth={(m) => run(() => loadCare(m))}
+        />
+      )}
       {tab === 'projects' && (
         <>
           <div className="portal-section-heading">
@@ -1009,7 +1031,7 @@ export default function ClientPortal() {
         <section className="portal-card portal-account">
           <h2>Your account</h2>
           <p>{workspace.user.email}</p>
-          <PlanPanel care={care} busy={busy} run={run} reload={loadCare} />
+          <PlanPanel care={care} busy={busy} run={run} reload={() => loadCare(care?.month)} />
           <h3 id="profile">Profile and business information</h3>
           <form
             key={workspace.clients[0]?.updated_at || workspace.clients[0]?.name}

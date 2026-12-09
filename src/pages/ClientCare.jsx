@@ -13,148 +13,344 @@ const day = (value) =>
     day: 'numeric',
     year: 'numeric',
   });
-const monthName = (value) =>
-  new Date(`${value}T12:00:00`).toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric',
-  });
-const label = (value) => value.replaceAll('_', ' ');
-const thisMonth = () => new Date().toISOString().slice(0, 7) + '-01';
+
+const num = (value) => (value == null ? '—' : Math.round(value).toLocaleString('en-US'));
+const secs = (ms) => (ms == null ? '—' : `${(ms / 1000).toFixed(1)} s`);
+const change = (value, suffix = 'vs last month') =>
+  value == null ? null : `${value >= 0 ? '▲' : '▼'} ${Math.abs(value)}% ${suffix}`;
+const turnaround = (days) =>
+  days == null ? '—' : days < 0.5 ? 'Same day' : `${Math.round(days * 10) / 10} day${days === 1 ? '' : 's'}`;
+const hours = (value) => (value == null ? '—' : `${Math.round(value * 10) / 10} hrs`);
 
 function Loading({ care }) {
   if (care) return null;
   return (
     <p role="status" className="portal-empty">
-      Loading your care details…
+      Loading your dashboard…
     </p>
   );
 }
 
-export function OverviewPanel({ care, workspace, go }) {
-  const open = workspace.tickets.filter((t) => t.status !== 'resolved').length;
-  const unpaid = workspace.invoices.filter(
-    (i) => i.status === 'open' && i.amount_due > 0
-  ).length;
+function Period({ care, onMonth, busy }) {
+  if (!care) return null;
   return (
-    <>
-      <div className="portal-section-heading">
-        <h2>Overview</h2>
-      </div>
-      <Loading care={care} />
-      <div className="portal-projects">
-        <article className="portal-card">
-          <span className="portal-badge">Your plan</span>
-          <h3>{care?.plan ? care.plan.name : 'No plan yet'}</h3>
-          <p>
-            {care?.plan
-              ? `${money(care.plan.price_cents)} per ${care.plan.billing_interval} · since ${day(care.plan.started_at)}`
-              : 'Contact us to get set up.'}
-          </p>
-          <button onClick={() => go('account')}>Manage plan</button>
-        </article>
-        <article className="portal-card">
-          <span className="portal-badge">Your website</span>
-          <h3>
-            {care?.site.up == null
-              ? 'Not monitored yet'
-              : care.site.up
-              ? 'Online'
-              : 'Having trouble'}
-          </h3>
-          <p>
-            {care?.site.uptimePercent != null
-              ? `${care.site.uptimePercent}% uptime over the last 30 days.`
-              : 'Uptime appears here once monitoring starts.'}
-          </p>
-          <button onClick={() => go('care')}>Care & Optimization</button>
-        </article>
-        <article className="portal-card">
-          <span className="portal-badge">Support</span>
-          <h3>
-            {open} open request{open === 1 ? '' : 's'}
-          </h3>
-          <p>
-            {unpaid
-              ? `${unpaid} invoice${unpaid === 1 ? '' : 's'} waiting for payment.`
-              : 'No unpaid invoices.'}
-          </p>
-          <button onClick={() => go('support')}>Support tickets</button>
-        </article>
-      </div>
-    </>
+    <label className="cd-period">
+      Period
+      <select
+        value={care.month}
+        disabled={busy}
+        onChange={(e) => onMonth(e.target.value)}
+      >
+        {care.months.map((m) => (
+          <option key={m.key} value={m.key}>
+            {m.label}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
-export function CarePanel({ care }) {
-  const current = thisMonth();
-  const work = care?.work || [];
-  const done = work.filter((w) => w.status === 'resolved').slice(0, 8);
-  const active = work.filter((w) => w.status !== 'resolved');
-  const planned = active.filter((w) => w.plan_month && w.plan_month > current);
-  const now = active.filter((w) => !planned.includes(w));
-  const group = (title, items, empty) => (
-    <section className="portal-card" key={title}>
-      <h3>{title}</h3>
-      {items.length ? (
-        <ul className="portal-list">
-          {items.map((w) => (
-            <li key={w.id}>
-              <strong>{w.subject}</strong>
-              <small>
-                {label(w.type)} · {label(w.status)}
-                {w.plan_month ? ` · ${monthName(w.plan_month)}` : ''}
-              </small>
-              {w.summary && <p>{w.summary}</p>}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="portal-empty">{empty}</p>
-      )}
-    </section>
-  );
+function Kpi({ label, value, note, tone }) {
   return (
-    <>
-      <div className="portal-section-heading">
-        <h2>Care & Optimization</h2>
+    <div className="cd-card cd-kpi">
+      <span className="cd-label">{label}</span>
+      <strong>{value}</strong>
+      {note && <span className={`cd-note cd-${tone || 'neutral'}`}>{note}</span>}
+    </div>
+  );
+}
+
+function Empty({ children }) {
+  return <p className="cd-empty">{children}</p>;
+}
+
+function monthTitle(care) {
+  return care.months.find((m) => m.key === care.month)?.label || '';
+}
+
+export function OverviewPanel({ care, workspace, go, onMonth, busy }) {
+  const name = workspace.clients[0]?.name || '';
+  const company = workspace.clients[0]?.company || name;
+  const g = care?.gbp;
+  const u = care?.uptime;
+  return (
+    <div className="cd">
+      <div className="cd-head">
+        <div>
+          <p className="cd-eyebrow">Monthly report · {care ? monthTitle(care) : ''}</p>
+          <h2>{company}</h2>
+          {care?.plan && <p className="cd-sub">{care.plan.name} plan</p>}
+        </div>
+        <Period care={care} onMonth={onMonth} busy={busy} />
       </div>
       <Loading care={care} />
       {care && (
         <>
-          <section className="portal-card">
-            <h3>Site health</h3>
-            <p>
-              {care.site.uptimePercent != null
-                ? `${care.site.uptimePercent}% uptime over the last 30 days (${care.site.checks} checks).`
-                : 'Uptime checks will appear here once monitoring starts.'}
-              {care.site.lastCheckedAt &&
-                ` Last checked ${day(care.site.lastCheckedAt)}.`}
-            </p>
-            {care.site.pages.length > 0 && (
-              <table className="portal-table">
-                <thead>
-                  <tr>
-                    <th>Page</th>
-                    <th>Speed score (mobile)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {care.site.pages.map((p) => (
-                    <tr key={p.page_url}>
-                      <td>{p.page_url.replace(/^https?:\/\//, '')}</td>
-                      <td>{p.performance_score ?? '—'} / 100</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
+          <section className="cd-kpis" aria-label="Key metrics">
+            <Kpi
+              label="Profile views"
+              value={g ? num(g.impressions) : '—'}
+              note={g ? change(g.change?.impressions) : 'Google not connected yet'}
+              tone={g?.change?.impressions < 0 ? 'down' : 'up'}
+            />
+            <Kpi
+              label="Calls from profile"
+              value={g ? num(g.calls) : '—'}
+              note={g ? change(g.change?.calls) : null}
+              tone={g?.change?.calls < 0 ? 'down' : 'up'}
+            />
+            <Kpi
+              label="Direction requests"
+              value={g ? num(g.directions) : '—'}
+              note={g ? change(g.change?.directions) : null}
+              tone={g?.change?.directions < 0 ? 'down' : 'up'}
+            />
+            <Kpi
+              label="Website clicks"
+              value={g ? num(g.websiteClicks) : '—'}
+              note={g ? change(g.change?.websiteClicks) : null}
+              tone={g?.change?.websiteClicks < 0 ? 'down' : 'up'}
+            />
+            <Kpi
+              label="Website uptime"
+              value={u.percent == null ? '—' : `${u.percent}%`}
+              note={u.checks ? `${u.failedChecks} failed check${u.failedChecks === 1 ? '' : 's'}` : 'No checks yet'}
+            />
+            <Kpi
+              label="Open requests"
+              value={workspace.tickets.filter((t) => t.status !== 'resolved').length}
+              note="Support tickets"
+            />
           </section>
-          {group('In progress', now, 'Nothing in progress right now.')}
-          {group('Planned for upcoming months', planned, 'Nothing planned yet.')}
-          {group('Recently completed', done, 'Completed work will show here.')}
+
+          <section className="cd-row">
+            <div className="cd-card cd-wide">
+              <div className="cd-card-head">
+                <h3>Google Business Profile</h3>
+                <span className="cd-label">
+                  {g ? `Profile views · ${g.history.length} sync${g.history.length === 1 ? '' : 's'}` : ''}
+                </span>
+              </div>
+              {g && g.history.length > 1 ? (
+                <div className="cd-bars" role="img" aria-label="Profile views by sync">
+                  {(() => {
+                    const max = Math.max(...g.history.map((h) => h.value), 1);
+                    return g.history.map((h, i) => (
+                      <div key={h.label}>
+                        <span>{num(h.value)}</span>
+                        <i
+                          className={i === g.history.length - 1 ? 'cd-bar-now' : ''}
+                          style={{ height: `${Math.max(6, Math.round((h.value / max) * 150))}px` }}
+                        />
+                        <small>{h.label}</small>
+                      </div>
+                    ));
+                  })()}
+                </div>
+              ) : (
+                <Empty>
+                  {g
+                    ? 'More syncs are needed to show a trend.'
+                    : 'Your Google Business Profile numbers appear here once it is connected.'}
+                </Empty>
+              )}
+            </div>
+            <div className="cd-card cd-narrow">
+              <div className="cd-card-head">
+                <h3>Website uptime</h3>
+                {u.up != null && (
+                  <span className={`cd-pill ${u.up ? 'cd-pill-ok' : 'cd-pill-bad'}`}>
+                    {u.up ? 'Operational' : 'Having trouble'}
+                  </span>
+                )}
+              </div>
+              <div className="cd-big">
+                {u.percent == null ? '—' : `${u.percent}%`}
+                <span>this month</span>
+              </div>
+              <div className="cd-strip" role="img" aria-label="Daily uptime this month">
+                {u.strip.map((state, i) => (
+                  <span key={i} className={`cd-day cd-day-${state}`} />
+                ))}
+              </div>
+              <dl className="cd-facts">
+                <div>
+                  <dt>Failed checks</dt>
+                  <dd>{u.failedChecks}</dd>
+                </div>
+                <div>
+                  <dt>Avg. response time</dt>
+                  <dd>{u.avgResponseMs ? `${u.avgResponseMs} ms` : '—'}</dd>
+                </div>
+                <div>
+                  <dt>Incidents</dt>
+                  <dd>{u.incidents.length ? u.incidents.join(', ') : 'None'}</dd>
+                </div>
+              </dl>
+            </div>
+          </section>
+
+          <section className="cd-card">
+            <h3>Updates this month</h3>
+            {care.work.updates.length ? (
+              <ul className="cd-updates">
+                {care.work.updates.map((item) => (
+                  <li key={item.id}>
+                    <span>{item.date}</span>
+                    <div>
+                      <strong>{item.title}</strong>
+                      {item.where && <small>{item.where}</small>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <Empty>Completed work will be listed here.</Empty>
+            )}
+            <button onClick={() => go('care')}>See Care &amp; Optimization</button>
+          </section>
         </>
       )}
-    </>
+    </div>
+  );
+}
+
+export function CarePanel({ care, onMonth, busy }) {
+  const v = care?.vitals;
+  const w = care?.work;
+  const u = care?.uptime;
+  const vitalTile = (label, k, format, lowerIsBetter) => {
+    const { now, before } = v[k];
+    const better = now != null && before != null && (lowerIsBetter ? now < before : now > before);
+    const worse = now != null && before != null && (lowerIsBetter ? now > before : now < before);
+    return (
+      <div className="cd-vital" key={label}>
+        <span className="cd-label">{label}</span>
+        <strong>{now == null ? '—' : format(now)}</strong>
+        <span className={better ? 'cd-up' : worse ? 'cd-down' : 'cd-neutral'}>
+          {before == null || now == null
+            ? 'No prior month yet'
+            : `${now === before ? '—' : now < before ? '▼' : '▲'} from ${format(before)}`}
+        </span>
+      </div>
+    );
+  };
+  return (
+    <div className="cd">
+      <div className="cd-head">
+        <div>
+          <p className="cd-eyebrow">Your plan · {care ? monthTitle(care) : ''}</p>
+          <h2>Care &amp; Optimization</h2>
+          <p className="cd-sub">Keeping your digital systems healthy and making them better over time.</p>
+        </div>
+        <div className="cd-head-side">
+          {u?.up != null && (
+            <span className={`cd-pill ${u.up ? 'cd-pill-ok' : 'cd-pill-bad'}`}>
+              {u.up ? '✓ Website is online' : 'Website is having trouble'}
+            </span>
+          )}
+          <Period care={care} onMonth={onMonth} busy={busy} />
+        </div>
+      </div>
+      <Loading care={care} />
+      {care && (
+        <>
+          <section className="cd-kpis" aria-label="Plan at a glance">
+            <Kpi label="Website uptime" value={u.percent == null ? '—' : `${u.percent}%`} note={`${u.failedChecks} failed check${u.failedChecks === 1 ? '' : 's'}`} />
+            <Kpi label="Change requests" value={w.requested ? `${w.completed} / ${w.requested}` : '—'} note={w.requested && w.completed === w.requested ? 'All completed' : 'Completed'} tone={w.requested && w.completed === w.requested ? 'up' : 'neutral'} />
+            <Kpi label="Avg. turnaround" value={turnaround(w.avgTurnaroundDays)} />
+            <Kpi label="Mobile speed score" value={v.performance.now == null ? '—' : Math.round(v.performance.now)} note={v.performance.before != null && v.performance.now != null ? change(Math.round(((v.performance.now - v.performance.before) / v.performance.before) * 100), 'vs last month') : null} tone="up" />
+            <Kpi label="Avg. first response" value={hours(w.firstResponseHours)} note="Business hours" />
+          </section>
+
+          <h3 className="cd-section">Content &amp; configuration changes</h3>
+          <section className="cd-card">
+            {w.rows.length ? (
+              <div className="cd-scroll">
+                <table className="cd-table">
+                  <thead>
+                    <tr>
+                      <th>Requested</th>
+                      <th>Change</th>
+                      <th>Done</th>
+                      <th>Turnaround</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {w.rows.map((r) => (
+                      <tr key={r.id}>
+                        <td>{r.asked}</td>
+                        <td>{r.what}</td>
+                        <td>{r.done || 'In progress'}</td>
+                        <td>{r.done ? turnaround(r.turnaroundDays) : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <Empty>No change requests this month.</Empty>
+            )}
+          </section>
+
+          <h3 className="cd-section">Performance &amp; reliability</h3>
+          <section className="cd-row">
+            <div className="cd-card cd-wide">
+              <h3>Mobile speed · this month vs. last</h3>
+              {v.pages ? (
+                <>
+                  <div className="cd-vitals">
+                    {vitalTile('Performance score', 'performance', (n) => Math.round(n), false)}
+                    {vitalTile('Largest content load', 'lcpMs', (n) => secs(n), true)}
+                    {vitalTile('Response to taps', 'inpMs', (n) => `${Math.round(n)} ms`, true)}
+                    {vitalTile('Layout shift', 'cls', (n) => Number(n).toFixed(2), true)}
+                  </div>
+                  <p className="cd-foot">
+                    Measured with Google PageSpeed Insights across {v.pages} page{v.pages === 1 ? '' : 's'} of your website.
+                  </p>
+                </>
+              ) : (
+                <Empty>Speed results appear here once your first test has run.</Empty>
+              )}
+            </div>
+            <div className="cd-card cd-narrow">
+              <h3>Improvements made</h3>
+              {w.improvements.length ? (
+                <ul className="cd-list">
+                  {w.improvements.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              ) : (
+                <Empty>Improvements we complete this month will be listed here.</Empty>
+              )}
+            </div>
+          </section>
+
+          <h3 className="cd-section">Your partner</h3>
+          <section className="cd-row">
+            <div className="cd-card cd-third">
+              <h3>Responsiveness</h3>
+              <span className="cd-label">Avg. first response</span>
+              <div className="cd-stat">{hours(w.firstResponseHours)}</div>
+            </div>
+            <div className="cd-card cd-third">
+              <h3>Coming next month</h3>
+              {w.upcoming.length ? (
+                <ul className="cd-list">
+                  {w.upcoming.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              ) : (
+                <Empty>Nothing planned yet. Submit a ticket to add something.</Empty>
+              )}
+            </div>
+          </section>
+        </>
+      )}
+    </div>
   );
 }
 
