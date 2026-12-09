@@ -2,7 +2,7 @@
 // one-time link (#view-as=TOKEN). The token is kept for this tab only, sent on
 // every request, and the portal becomes read-only. The server enforces this too.
 const VIEW_KEY = 'ic-view-as-token';
-const VIEW_ALLOWED = new Set(['session', 'workspace', 'replies', 'billing', 'endView']);
+const VIEW_ALLOWED = new Set(['session', 'workspace', 'replies', 'billing', 'care', 'endView']);
 let memoryToken = '';
 
 function readViewToken() {
