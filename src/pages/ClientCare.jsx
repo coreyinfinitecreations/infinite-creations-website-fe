@@ -220,6 +220,7 @@ export function CarePanel({ care, onMonth, busy }) {
   const v = care?.vitals;
   const w = care?.work;
   const u = care?.uptime;
+  const rep = care?.report;
   const vitalTile = (label, k, format, lowerIsBetter) => {
     const { now, before } = v[k];
     const better = now != null && before != null && (lowerIsBetter ? now < before : now > before);
@@ -258,14 +259,84 @@ export function CarePanel({ care, onMonth, busy }) {
         <>
           <section className="cd-kpis" aria-label="Plan at a glance">
             <Kpi label="Website uptime" value={u.percent == null ? '—' : `${u.percent}%`} note={`${u.failedChecks} failed check${u.failedChecks === 1 ? '' : 's'}`} />
+            <Kpi label="Updates applied" value={rep.updates.length} note={`${rep.updates.filter((x) => x.kind === 'security').length === 1 ? '1 security patch' : `${rep.updates.filter((x) => x.kind === 'security').length} security patches`}`} />
             <Kpi label="Change requests" value={w.requested ? `${w.completed} / ${w.requested}` : '—'} note={w.requested && w.completed === w.requested ? 'All completed' : 'Completed'} tone={w.requested && w.completed === w.requested ? 'up' : 'neutral'} />
-            <Kpi label="Avg. turnaround" value={turnaround(w.avgTurnaroundDays)} />
             <Kpi label="Mobile speed score" value={v.performance.now == null ? '—' : Math.round(v.performance.now)} note={v.performance.before != null && v.performance.now != null ? change(Math.round(((v.performance.now - v.performance.before) / v.performance.before) * 100), 'vs last month') : null} tone="up" />
+            <Kpi label="Avg. turnaround" value={turnaround(w.avgTurnaroundDays)} />
             <Kpi label="Avg. first response" value={hours(w.firstResponseHours)} note="Business hours" />
           </section>
 
+          {(rep.health.length > 0 || rep.updates.length > 0) && (
+            <>
+              <h3 className="cd-section">Hosting, updates, backups &amp; monitoring</h3>
+              <section className="cd-row">
+                <div className="cd-card cd-narrow">
+                  <h3>Backups &amp; security</h3>
+                  {rep.health.length ? (
+                    <ul className="cd-health">
+                      {rep.health.map((h) => (
+                        <li key={h.label}>
+                          <span>{h.label}</span>
+                          <strong>{h.value}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <Empty>Details will appear here.</Empty>
+                  )}
+                </div>
+                <div className="cd-card cd-wide">
+                  <div className="cd-card-head">
+                    <h3>Updates applied</h3>
+                    <span className="cd-label">
+                      {rep.updates.length} total · {rep.updates.filter((x) => x.kind === 'security').length} security
+                    </span>
+                  </div>
+                  {rep.updates.length ? (
+                    <ul className="cd-patches">
+                      {rep.updates.map((x) => (
+                        <li key={x.id}>
+                          <span>{x.date}</span>
+                          <span>{x.item}</span>
+                          <em className={x.kind === 'security' ? 'cd-kind-sec' : 'cd-kind-maint'}>
+                            {x.kind === 'security' ? 'Security' : 'Maintenance'}
+                          </em>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <Empty>No updates recorded this month.</Empty>
+                  )}
+                </div>
+              </section>
+            </>
+          )}
+
           <h3 className="cd-section">Content &amp; configuration changes</h3>
           <section className="cd-card">
+            <div className="cd-summary">
+              <div>
+                <span className="cd-label">Requests completed</span>
+                <strong>{w.requested ? `${w.completed} of ${w.requested}` : '—'}</strong>
+              </div>
+              <div>
+                <span className="cd-label">Avg. turnaround</span>
+                <strong>{turnaround(w.avgTurnaroundDays)}</strong>
+              </div>
+              <div className="cd-meter">
+                <div className="cd-meter-top">
+                  <span className="cd-label">Change time used</span>
+                  <b>
+                    {rep.hoursUsed} hrs{rep.includedHours ? ` of ${rep.includedHours}` : ''}
+                  </b>
+                </div>
+                {rep.includedHours ? (
+                  <div className="cd-track" role="img" aria-label="Change time used this month">
+                    <i style={{ width: `${Math.min(100, Math.round((rep.hoursUsed / rep.includedHours) * 100))}%` }} />
+                  </div>
+                ) : null}
+              </div>
+            </div>
             {w.rows.length ? (
               <div className="cd-scroll">
                 <table className="cd-table">
@@ -332,8 +403,10 @@ export function CarePanel({ care, onMonth, busy }) {
           <section className="cd-row">
             <div className="cd-card cd-third">
               <h3>Responsiveness</h3>
-              <span className="cd-label">Avg. first response</span>
-              <div className="cd-stat">{hours(w.firstResponseHours)}</div>
+              <div>
+                <span className="cd-label">Avg. first response</span>
+                <div className="cd-stat">{hours(w.firstResponseHours)}</div>
+              </div>
             </div>
             <div className="cd-card cd-third">
               <h3>Coming next month</h3>
@@ -347,6 +420,14 @@ export function CarePanel({ care, onMonth, busy }) {
                 <Empty>Nothing planned yet. Submit a ticket to add something.</Empty>
               )}
             </div>
+            {rep.recommendation && (
+              <div className="cd-card cd-third cd-dark">
+                <span className="cd-eyebrow-dark">Recommendation</span>
+                <h3>{rep.recommendation.title}</h3>
+                {rep.recommendation.body && <p>{rep.recommendation.body}</p>}
+                <a href="mailto:corey@coreyowens.com">{rep.recommendation.button_label}</a>
+              </div>
+            )}
           </section>
         </>
       )}
