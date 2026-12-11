@@ -66,11 +66,8 @@ const Terms = () => {
 
             <h2>Contact</h2>
             <p>
-              Questions about these terms? Email us at{" "}
-              <a href="mailto:hello@infinitecreations.io">
-                hello@infinitecreations.io
-              </a>
-              .
+              Questions about these terms? Reach us through our{" "}
+              <Link to="/get-started">contact form</Link>.
             </p>
 
             <p className="legal-back">
