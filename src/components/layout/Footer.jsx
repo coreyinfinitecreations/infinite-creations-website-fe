@@ -62,11 +62,6 @@ const Footer = () => {
             <h4>Get in Touch</h4>
             <ul>
               <li><Link to="/get-started">Get Started</Link></li>
-              <li>
-                <a href="mailto:hello@infinitecreations.io">
-                  hello@infinitecreations.io
-                </a>
-              </li>
               <li><Link to="/client/login">Client Login</Link></li>
             </ul>
           </div>
