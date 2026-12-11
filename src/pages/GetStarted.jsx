@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { PageHero } from "../components/site/parts";
-import Turnstile from "../components/site/Turnstile";
-import { TURNSTILE_SITE_KEY } from "../components/site/turnstileConfig";
 
 const GetStarted = () => {
   const [searchParams] = useSearchParams();
@@ -19,8 +17,6 @@ const GetStarted = () => {
   });
 
   const [errors, setErrors] = useState({});
-  const [token, setToken] = useState("");
-  const [resetKey, setResetKey] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -79,8 +75,6 @@ const GetStarted = () => {
       newErrors.projectType = "Please select a project type";
     if (!formData.message.trim())
       newErrors.message = "Please describe your project";
-    if (TURNSTILE_SITE_KEY && !token)
-      newErrors.captcha = "Please complete the security check";
 
     return newErrors;
   };
@@ -112,7 +106,6 @@ const GetStarted = () => {
             subject: `New Project Inquiry from ${formData.name}`,
             from_name: formData.name,
             to_email: "hello@infinitecreations.io",
-            "cf-turnstile-response": token,
           }),
         });
 
@@ -142,8 +135,6 @@ const GetStarted = () => {
           "There was an error submitting your form. Please try again or contact us directly at hello@infinitecreations.io"
         );
       } finally {
-        setToken("");
-        setResetKey((k) => k + 1);
         setIsSubmitting(false);
       }
     } else {
@@ -256,10 +247,7 @@ const GetStarted = () => {
               {errors.message && <span className="ic-err">{errors.message}</span>}
             </div>
 
-            <Turnstile onToken={setToken} resetKey={resetKey} />
-            {errors.captcha && <span className="ic-err">{errors.captcha}</span>}
-
-            <button type="submit" className="ic-btn ic-btn-primary" disabled={isSubmitting} style={{ marginTop: 12 }}>
+            <button type="submit" className="ic-btn ic-btn-primary" disabled={isSubmitting}>
               {isSubmitting ? "Sending..." : "Send My Request"}
             </button>
           </form>
