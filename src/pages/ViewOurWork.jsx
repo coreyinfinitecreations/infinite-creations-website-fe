@@ -1,6 +1,6 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
-import "./ViewOurWork.css";
+import { Link } from "react-router-dom";
+import { PageHero } from "../components/site/parts";
 
 const projects = [
   {
@@ -11,7 +11,7 @@ const projects = [
     problem: "Turn a new product concept into a clear, usable experience supported by dependable application architecture.",
     solution: "Product strategy, experience design, and full-stack software development delivered as one connected engagement.",
     integrations: "Application data, authentication, and the supporting services needed to operate the product.",
-    outcome: "A real product foundation ready to be used, learned from, and improved—rather than a static concept or prototype.",
+    outcome: "A real product foundation ready to be used, learned from, and improved, rather than a static concept or prototype.",
   },
   {
     title: "Providence Medical Clinic",
@@ -26,50 +26,73 @@ const projects = [
   },
 ];
 
-const ViewOurWork = () => {
-  const navigate = useNavigate();
-  return (
-    <div className="view-our-work">
-      <section className="work-hero">
-        <div className="work-hero-content">
-          <h1 className="work-hero-title">Work Built Around Real Business Needs</h1>
-          <p className="work-hero-description">A closer look at the problem, the solution, the connected systems, and the result—not a gallery of generic deliverables.</p>
+const ViewOurWork = () => (
+  <div className="ic-page">
+    <PageHero eyebrow="Our work" title="Work built around real business needs.">
+      A closer look at the problem, the solution, the connected systems, and the
+      result, not a gallery of generic deliverables.
+    </PageHero>
+
+    <section className="ic-section" style={{ paddingTop: 72 }}>
+      <div className="ic-wrap" style={{ display: "grid", gap: 56 }}>
+        {projects.map((p) => (
+          <article key={p.title} className="ic-grid ic-grid-2">
+            <div className="ic-cell" style={{ padding: 0 }}>
+              <img
+                src={p.image}
+                alt={`${p.title} project`}
+                style={{ width: "100%", height: "100%", minHeight: 280, objectFit: "cover", display: "block" }}
+              />
+            </div>
+            <div className="ic-cell">
+              <p className="ic-eyebrow">{p.category}</p>
+              <h2 className="ic-h2" style={{ fontSize: 32 }}>{p.title}</h2>
+              <p style={{ marginBottom: 20 }}>{p.description}</p>
+              <dl style={{ margin: 0, display: "grid", gap: 14 }}>
+                {[
+                  ["Customer problem", p.problem],
+                  ["Solution", p.solution],
+                  ["Connected systems", p.integrations],
+                  ["Documented outcome", p.outcome],
+                ].map(([k, v]) => (
+                  <div key={k}>
+                    <dt style={{ fontWeight: 700, color: "#1a1a1a" }}>{k}</dt>
+                    <dd style={{ margin: "2px 0 0", color: "#666", lineHeight: 1.55 }}>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {p.url && (
+                <p style={{ margin: "24px 0 0" }}>
+                  <a className="ic-btn ic-btn-outline ic-btn-sm" href={p.url} target="_blank" rel="noreferrer">
+                    Visit the live project
+                  </a>
+                </p>
+              )}
+            </div>
+          </article>
+        ))}
+        <p className="ic-note">
+          We only publish results we can support. As projects produce approved
+          measurements and customer stories, this collection will grow with the
+          evidence.
+        </p>
+      </div>
+    </section>
+
+    <section className="ic-section ic-band ic-center">
+      <div className="ic-wrap">
+        <h2 className="ic-h2">What could work better in your business?</h2>
+        <p className="ic-lead">
+          Bring us the bottleneck, the disconnected process, or the product
+          idea. We will help you find a practical path forward.
+        </p>
+        <div className="ic-actions" style={{ justifyContent: "center" }}>
+          <Link to="/get-started" className="ic-btn ic-btn-primary">Start a Conversation</Link>
+          <Link to="/services" className="ic-btn ic-btn-outline">Explore Services</Link>
         </div>
-      </section>
-
-      <section className="projects-grid">
-        <div className="container"><div className="projects-container">
-          {projects.map((project) => (
-            <article key={project.title} className="project-card">
-              <div className="project-image"><img src={project.image} alt={`${project.title} project`} /></div>
-              <div className="project-content">
-                <span className="project-category">{project.category}</span>
-                <h2 className="project-title">{project.title}</h2>
-                <p className="project-description">{project.description}</p>
-                <dl className="case-study-details">
-                  <div><dt>Customer problem</dt><dd>{project.problem}</dd></div>
-                  <div><dt>Solution</dt><dd>{project.solution}</dd></div>
-                  <div><dt>Connected systems</dt><dd>{project.integrations}</dd></div>
-                  <div><dt>Documented outcome</dt><dd>{project.outcome}</dd></div>
-                </dl>
-                {project.url && <a className="view-project-link" href={project.url} target="_blank" rel="noreferrer">Visit the live project</a>}
-              </div>
-            </article>
-          ))}
-        </div></div>
-      </section>
-
-      <section className="work-proof-note"><div className="container">
-        <p>We only publish results we can support. As projects produce approved measurements and customer stories, this collection will grow with the evidence.</p>
-      </div></section>
-
-      <section className="work-cta"><div className="container"><div className="cta-content">
-        <h2 className="cta-title">What could work better in your business?</h2>
-        <p className="cta-description">Bring us the bottleneck, the disconnected process, or the product idea. We will help you find a practical path forward.</p>
-        <div className="cta-buttons"><button className="btn-primary" onClick={() => navigate("/get-started")}>Start a Conversation</button><button className="btn-secondary" onClick={() => navigate("/services")}>Explore Services</button></div>
-      </div></div></section>
-    </div>
-  );
-};
+      </div>
+    </section>
+  </div>
+);
 
 export default ViewOurWork;

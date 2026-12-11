@@ -669,3 +669,16 @@ button[data-loading='true']:disabled { opacity: .85; cursor: progress; }
 
 .cd-pill svg { vertical-align: -2px; margin-right: 4px; }
 .cd-sec-icon svg, .cd-info-pop b svg { display: block; }
+
+/* Redesign: login view (matches the marketing site) */
+.client-portal.portal-login{font-family:'Inter',system-ui,sans-serif;gap:0;padding:0;max-width:none;align-items:stretch;min-height:calc(100vh - 70px)}
+.portal-login .portal-intro{background:#1a1a1a;color:#b8bcc4;padding:96px 64px;display:flex;flex-direction:column;justify-content:center}
+.portal-login .portal-intro h1{color:#fff;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.portal-login .portal-intro .portal-eyebrow{color:#ff6b6b}
+.portal-login .portal-intro > p{color:#b8bcc4}
+.portal-login .portal-promises span{border-bottom-color:#374151}
+.portal-login .portal-card.portal-login-form{border:0;border-radius:0;box-shadow:none;align-self:center;width:100%;max-width:520px;margin:0 auto;padding:48px 40px}
+.portal-login input:not([type='checkbox']),.portal-login select{border-radius:0}
+.portal-login button{border-radius:0}
+.portal-login select{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23666' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+@media (max-width:900px){.client-portal.portal-login{grid-template-columns:1fr}.portal-login .portal-intro{padding:56px 24px}}

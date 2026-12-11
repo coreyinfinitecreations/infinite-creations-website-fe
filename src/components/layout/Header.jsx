@@ -87,8 +87,13 @@ export default function Header() {
             className={`nav-menu ${open ? 'nav-menu-open' : ''}`}
           >
             <li className="nav-item">
-              <Link to="/about" className="nav-link">
-                About Us
+              <Link to="/services" className="nav-link">
+                Services
+              </Link>
+            </li>
+            <li className="nav-item">
+              <Link to="/studio" className="nav-link">
+                Infinite Studio<span className="ic-soon">Soon</span>
               </Link>
             </li>
             <li className="nav-item">
@@ -97,13 +102,8 @@ export default function Header() {
               </Link>
             </li>
             <li className="nav-item">
-              <Link to="/services" className="nav-link">
-                Services
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/get-started" className="nav-link">
-                Contact Us
+              <Link to="/about" className="nav-link">
+                About
               </Link>
             </li>
             <li className="nav-item header-account">
@@ -172,10 +172,15 @@ export default function Header() {
                   </div>
                 </div>
               ) : (
-                <Link to="/client/login" className="btn-link">
+                <Link to="/client/login" className="ic-btn ic-btn-outline ic-btn-sm">
                   Client Login
                 </Link>
               )}
+            </li>
+            <li className="nav-item">
+              <Link to="/get-started" className="ic-btn ic-btn-primary ic-btn-sm">
+                Get Started
+              </Link>
             </li>
           </ul>
           <button

@@ -13,6 +13,16 @@
   --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
   --shadow-heavy: 0 8px 25px rgba(0, 0, 0, 0.2);
 
+  /* Redesign tokens */
+  --ink: #1a1a1a;
+  --ink-line: #374151;
+  --brand-red-text: #cc3333;
+  --body-text: #213547;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --band: #f8f9fa;
+  --muted-text: #707070;
+
   /* Typography */
   --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "Roboto", sans-serif;
