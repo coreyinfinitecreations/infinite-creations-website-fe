@@ -97,7 +97,7 @@ export const PricingSection = ({ id = "plans" }) => {
           Infinite Studio is not open yet. These plans are planned and may
           change before launch.
         </p>
-        <div className="ic-actions">
+        <div className="ic-actions ic-pricing-controls">
           <Link to={WAITLIST} className="ic-btn ic-btn-primary">
             Join the waitlist
           </Link>

@@ -68,7 +68,8 @@
 .ic-changes b{color:#fff}
 
 /* Pricing */
-.ic-toggle{display:inline-flex;border:1px solid var(--line-strong);margin:8px 0 32px}
+.ic-toggle{display:inline-flex;align-items:stretch;border:1px solid var(--line-strong);margin:0}
+.ic-pricing-controls{margin-bottom:32px}
 .ic-page .ic-toggle button{background:#fff;color:#444;border:0;border-radius:0;padding:10px 20px;font:600 14px 'Inter',sans-serif;transform:none;cursor:pointer}
 .ic-page .ic-toggle button:hover{transform:none;background:#f3f4f6}
 .ic-page .ic-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
