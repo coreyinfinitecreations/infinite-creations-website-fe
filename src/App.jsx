@@ -4,12 +4,14 @@ import { Layout, CookieConsent } from "./components";
 import { Home, ComingSoon, ViewOurWork, GetStarted, About, Services, Studio, Privacy, Terms } from "./pages";
 import "./App.css";
 import ClientPortal from "./pages/ClientPortal";
+import ScrollReveal from "./components/site/ScrollReveal";
 import { WaitlistProvider } from "./components/site/WaitlistModal";
 
 function App() {
   return (
     <Router>
       <WaitlistProvider>
+      <ScrollReveal />
       <Layout>
         <Routes>
           <Route path="/client" element={<ClientPortal />} />

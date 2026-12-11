@@ -151,3 +151,27 @@
 .ic-modal button.ic-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0;background:transparent;color:#444;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;transform:none;cursor:pointer}
 .ic-modal button.ic-modal-close:hover{background:#f3f4f6;color:var(--ink);transform:none}
 @media (max-width:520px){.ic-modal{padding:32px 20px}}
+
+/* Motion: hero wave, scroll reveals, hover. All disabled for reduced motion. */
+@keyframes ic-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ic-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .ic-hero .ic-wrap > *{animation:ic-rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .ic-hero .ic-wrap > :nth-child(1){animation-delay:.05s}
+  .ic-hero .ic-wrap > :nth-child(2){animation-delay:.15s}
+  .ic-hero .ic-wrap > :nth-child(3){animation-delay:.4s}
+  .ic-hero .ic-wrap > :nth-child(4){animation-delay:.52s}
+  .ic-hero .ic-wrap > h1.ic-h1-wave{animation:none}
+  .ic-h1-wave .ic-line{display:block;animation:ic-rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .ic-h1-wave .ic-line:nth-child(1){animation-delay:.12s}
+  .ic-h1-wave .ic-line:nth-child(2){animation-delay:.24s}
+  .ic-anim .ic-reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .7s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+  .ic-anim .ic-reveal.is-in{opacity:1;transform:none}
+  .ic-cell{transition:background-color .2s}
+  .ic-grid > .ic-cell:not(.dark):hover{background:#fcfcfd}
+  .ic-page .ic-btn{transition:background .15s,border-color .15s,color .15s}
+  .ic-faq details[open] p{animation:ic-fade .3s ease both}
+}
+@media (prefers-reduced-motion:reduce){
+  .ic-hero .ic-wrap > *,.ic-line{animation:none!important}
+}

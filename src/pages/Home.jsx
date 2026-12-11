@@ -27,10 +27,11 @@ const Home = () => {
       <section className="ic-hero ic-band">
         <div className="ic-wrap">
           <p className="ic-eyebrow">{tagline}</p>
-          <h1 className="ic-h1">
-            You run your business.
-            <br />
-            We make the technology <span className="ic-accent">work for you.</span>
+          <h1 className="ic-h1 ic-h1-wave">
+            <span className="ic-line">You run your business.</span>
+            <span className="ic-line">
+              We make the technology <span className="ic-accent">work for you.</span>
+            </span>
           </h1>
           <p className="ic-lead">
             We build the websites, automations and custom software small
