@@ -177,3 +177,6 @@
 }
 .ic-turnstile{margin:4px 0 16px;min-height:65px}
 .ic-modal .ic-err,.ic-page .ic-err{display:block;margin-bottom:8px}
+
+/* Studio mock sits on dark panel even when the section is light */
+.ic-page .ic-mock .ic-btn-outline{color:#fff;border-color:#6b7280}
