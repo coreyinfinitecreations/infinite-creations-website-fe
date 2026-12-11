@@ -1,5 +1,6 @@
 /* Import global variables */
 @import "./styles/variables.css";
+@import "./styles/site.css";
 
 /* Global App Styles */
 .app {

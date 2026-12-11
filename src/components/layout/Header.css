@@ -488,3 +488,12 @@
     display: block;
   }
 }
+
+/* Redesign overrides */
+.header{box-shadow:none}
+.nav-menu{gap:.25rem}
+.nav-link{font-size:.95rem;padding:.5rem .75rem;white-space:nowrap}
+.nav-link:hover{background:transparent;color:#cc3333}
+.nav-menu .ic-btn{white-space:nowrap}
+@media (max-width:1000px){.nav-link{padding:.5rem .5rem;font-size:.9rem}}
+@media (max-width:768px){.nav-menu .ic-btn{width:100%}}

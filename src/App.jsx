@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Layout, CookieConsent } from "./components";
-import { Home, ComingSoon, ViewOurWork, GetStarted, About, Services, Privacy, Terms } from "./pages";
+import { Home, ComingSoon, ViewOurWork, GetStarted, About, Services, Studio, Privacy, Terms } from "./pages";
 import "./App.css";
 import ClientPortal from "./pages/ClientPortal";
 
@@ -16,6 +16,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/studio" element={<Studio />} />
           <Route path="/portfolio" element={<ViewOurWork />} />
           <Route path="/get-started" element={<GetStarted />} />
           <Route path="/privacy" element={<Privacy />} />
