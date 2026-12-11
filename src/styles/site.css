@@ -135,3 +135,19 @@
 .ic-footer a.ic-btn-primary,.ic-footer a.ic-btn-primary:hover{color:#fff}
 .ic-care>.l .ic-note{color:#9ca3af}
 .ic-page .ic-btn-primary,.ic-page .ic-btn-primary:hover{border-color:transparent}
+
+/* Waitlist modal */
+.ic-modal-backdrop{position:fixed;inset:0;background:rgba(17,17,17,.6);z-index:3000;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto}
+.ic-modal{position:relative;background:#fff;width:100%;max-width:520px;padding:40px;margin:auto;font-family:'Inter',system-ui,sans-serif;color:var(--body-text);border-top:4px solid #ff4444}
+.ic-page .ic-modal .ic-h2,.ic-modal .ic-h2{margin-bottom:8px}
+.ic-modal .ic-field input,.ic-modal .ic-field select,.ic-modal .ic-field textarea{font:400 16px 'Inter',sans-serif;padding:13px 14px;border:1px solid var(--line-strong);border-radius:0;background:#fff;color:var(--ink);width:100%}
+.ic-modal .ic-field{display:grid;gap:6px;margin-bottom:16px}
+.ic-modal .ic-field label{font-weight:600;font-size:14px;color:var(--ink)}
+.ic-modal .ic-field select{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23666' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center}
+.ic-modal .ic-field input:focus,.ic-modal .ic-field select:focus,.ic-modal .ic-field textarea:focus{outline:2px solid #ff4444;outline-offset:-1px;border-color:#ff4444}
+.ic-modal .ic-err{color:#cc3333;font-size:13px}
+.ic-modal .ic-eyebrow{color:var(--brand-red-text)}
+.ic-modal .ic-btn:disabled{opacity:.6;cursor:not-allowed}
+.ic-modal button.ic-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0;background:transparent;color:#444;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;transform:none;cursor:pointer}
+.ic-modal button.ic-modal-close:hover{background:#f3f4f6;color:var(--ink);transform:none}
+@media (max-width:520px){.ic-modal{padding:32px 20px}}

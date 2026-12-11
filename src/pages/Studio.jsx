@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { studioFeatures, studioControl, studioFaq } from "../content/site";
 import {
   PageHero,
@@ -7,8 +6,8 @@ import {
   Icon,
   PricingSection,
   Faq,
-  WAITLIST,
 } from "../components/site/parts";
+import { WaitlistButton } from "../components/site/WaitlistModal";
 
 const Studio = () => (
   <div className="ic-page">
@@ -17,9 +16,7 @@ const Studio = () => (
       title="Your business online. Run by AI. Approved by you."
       actions={
         <>
-          <Link to={WAITLIST} className="ic-btn ic-btn-primary">
-            Join the waitlist
-          </Link>
+          <WaitlistButton>Join the waitlist</WaitlistButton>
           <a href="#plans" className="ic-btn ic-btn-outline">
             See planned pricing
           </a>

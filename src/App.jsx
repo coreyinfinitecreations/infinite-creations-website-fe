@@ -4,10 +4,12 @@ import { Layout, CookieConsent } from "./components";
 import { Home, ComingSoon, ViewOurWork, GetStarted, About, Services, Studio, Privacy, Terms } from "./pages";
 import "./App.css";
 import ClientPortal from "./pages/ClientPortal";
+import { WaitlistProvider } from "./components/site/WaitlistModal";
 
 function App() {
   return (
     <Router>
+      <WaitlistProvider>
       <Layout>
         <Routes>
           <Route path="/client" element={<ClientPortal />} />
@@ -25,6 +27,7 @@ function App() {
           <Route path="*" element={<ComingSoon />} />
         </Routes>
       </Layout>
+      </WaitlistProvider>
       <CookieConsent />
     </Router>
   );

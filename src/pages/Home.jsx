@@ -13,8 +13,8 @@ import {
   Icon,
   StudioMock,
   PricingSection,
-  WAITLIST,
 } from "../components/site/parts";
+import { WaitlistButton } from "../components/site/WaitlistModal";
 
 const Home = () => {
   React.useEffect(() => {
@@ -111,9 +111,9 @@ const Home = () => {
             <Link to="/studio" className="ic-btn ic-btn-primary">
               Learn about Infinite Studio
             </Link>
-            <Link to={WAITLIST} className="ic-btn ic-btn-outline">
+            <WaitlistButton className="ic-btn ic-btn-outline">
               Join the waitlist
-            </Link>
+            </WaitlistButton>
           </div>
           <StudioMock />
         </div>

@@ -7,6 +7,7 @@ import {
   assistantChanges,
   studioNav,
 } from "../../content/site";
+import { WaitlistButton } from "./WaitlistModal";
 
 export const CheckIcon = () => (
   <svg className="ic-check" viewBox="0 0 24 24" aria-hidden="true">
@@ -54,8 +55,6 @@ export const Faq = ({ items }) => (
   </div>
 );
 
-export const WAITLIST = "/get-started?topic=studio-waitlist";
-
 export const StudioMock = () => (
   <div className="ic-mock" aria-label="Example of the Infinite Studio assistant">
     <div className="ic-mock-side">
@@ -98,9 +97,7 @@ export const PricingSection = ({ id = "plans" }) => {
           change before launch.
         </p>
         <div className="ic-actions ic-pricing-controls">
-          <Link to={WAITLIST} className="ic-btn ic-btn-primary">
-            Join the waitlist
-          </Link>
+          <WaitlistButton>Join the waitlist</WaitlistButton>
           <div className="ic-toggle" role="group" aria-label="Billing period">
             <button
               type="button"

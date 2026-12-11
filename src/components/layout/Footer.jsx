@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { SocialIcon } from "react-social-icons";
 import { CookieSettings } from "../index";
+import { WaitlistButton } from "../site/WaitlistModal";
 import "./Footer.css";
 
 const Footer = () => {
@@ -16,13 +17,9 @@ const Footer = () => {
             <Link to="/get-started" className="ic-btn ic-btn-primary">
               Start with a Conversation
             </Link>
-            <Link
-              to="/get-started?topic=studio-waitlist"
-              className="ic-btn ic-btn-outline"
-              style={{ color: "#fff", borderColor: "#4b5563" }}
-            >
+            <WaitlistButton className="ic-btn ic-btn-outline">
               Join the Studio waitlist
-            </Link>
+            </WaitlistButton>
           </div>
         </div>
 
