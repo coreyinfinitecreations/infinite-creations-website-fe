@@ -161,7 +161,7 @@ export const PricingSection = ({ id = "plans" }) => {
           ))}
         </div>
         <p className="ic-note">
-          Need more requests in a month? Add 100 requests for $25 any time.
+          Hosting is included in every Studio plan. Need more requests in a month? Add 100 requests for $25 any time.
         </p>
 
         <div className="ic-care">

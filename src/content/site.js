@@ -120,13 +120,13 @@ export const care = {
   name: "Infinite Care",
   price: "+$199",
   availability:
-    "Available with Studio AI and Studio AI Pro once Studio launches. Until then, Infinite Care is available on its own from $295 a month. No contract.",
+    "Available with Studio AI and Studio AI Pro once Studio launches. Until then, Infinite Care is available on its own from $295 a month, with hosting included. No contract.",
   items: [
     "A monthly review with you of what changed and what to do next",
     "A named person who answers, with a one business day response on urgent issues",
     "A human check on anything risky before it goes live",
     "A short roadmap for the next month or quarter",
-    "Hosting, backups and monitoring, all handled",
+    "We watch uptime, backups and security, and fix problems for you",
     "Pause any month",
   ],
 };
