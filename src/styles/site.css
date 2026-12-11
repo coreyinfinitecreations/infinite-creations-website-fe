@@ -175,3 +175,5 @@
 @media (prefers-reduced-motion:reduce){
   .ic-hero .ic-wrap > *,.ic-line{animation:none!important}
 }
+.ic-turnstile{margin:4px 0 16px;min-height:65px}
+.ic-modal .ic-err,.ic-page .ic-err{display:block;margin-bottom:8px}

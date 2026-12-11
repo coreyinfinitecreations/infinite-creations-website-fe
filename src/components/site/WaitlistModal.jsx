@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { WaitlistContext, useWaitlist } from "./waitlistContext";
+import Turnstile from "./Turnstile";
+import { TURNSTILE_SITE_KEY } from "./turnstileConfig";
 
 const EMPTY = { name: "", email: "", business: "", interest: "", note: "" };
 
@@ -17,6 +19,8 @@ const WaitlistModal = ({ onClose }) => {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle"); // idle | sending | done | failed
+  const [token, setToken] = useState("");
+  const [resetKey, setResetKey] = useState(0);
   const dialogRef = useRef(null);
   const firstField = useRef(null);
 
@@ -63,6 +67,7 @@ const WaitlistModal = ({ onClose }) => {
     if (!form.name.trim()) next.name = "Name is required";
     if (!form.email.trim()) next.email = "Email is required";
     else if (!/\S+@\S+\.\S+/.test(form.email)) next.email = "Please enter a valid email";
+    if (TURNSTILE_SITE_KEY && !token) next.captcha = "Please complete the security check";
     if (Object.keys(next).length) {
       setErrors(next);
       return;
@@ -83,6 +88,7 @@ const WaitlistModal = ({ onClose }) => {
           subject: `Infinite Studio waitlist: ${form.name}`,
           from_name: form.name,
           to_email: "hello@infinitecreations.io",
+          "cf-turnstile-response": token,
         }),
       });
       const data = await res.json();
@@ -91,6 +97,8 @@ const WaitlistModal = ({ onClose }) => {
     } catch (err) {
       console.error("Waitlist submission error:", err);
       setStatus("failed");
+      setToken("");
+      setResetKey((k) => k + 1);
     }
   };
 
@@ -170,6 +178,9 @@ const WaitlistModal = ({ onClose }) => {
               <label htmlFor="wl-note">Anything we should know? (optional)</label>
               <textarea id="wl-note" name="note" rows="3" value={form.note} onChange={change} />
             </div>
+
+            <Turnstile onToken={setToken} resetKey={resetKey} />
+            {errors.captcha && <span className="ic-err">{errors.captcha}</span>}
 
             {status === "failed" && (
               <p className="ic-err" role="alert" style={{ marginBottom: 12 }}>
