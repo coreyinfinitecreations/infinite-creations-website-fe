@@ -166,7 +166,7 @@ export const PricingSection = ({ id = "plans" }) => {
 
         <div className="ic-care">
           <div className="l">
-            <p className="ic-eyebrow">Optional add-on</p>
+            <p className="ic-eyebrow">Add-on or standalone</p>
             <h3 className="ic-h3">{care.name}</h3>
             <p style={{ margin: "12px 0" }}>
               <span className="ic-price" style={{ color: "#fff" }}>

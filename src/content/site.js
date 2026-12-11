@@ -118,9 +118,9 @@ export const studioPlans = [
 
 export const care = {
   name: "Infinite Care",
-  price: "+$199",
+  price: "$295",
   availability:
-    "Available with Studio AI and Studio AI Pro once Studio launches. Until then, Infinite Care is available on its own from $295 a month, with hosting included. No contract.",
+    "Add it to Studio AI or Studio AI Pro once Studio launches, or use it on its own for any website, including sites that do not use Infinite Studio. Hosting is included when Care is used on its own. No contract.",
   items: [
     "A monthly review with you of what changed and what to do next",
     "A named person who answers, with a one business day response on urgent issues",
@@ -199,7 +199,7 @@ export const studioFaq = [
   { q: "Do I need a website from Infinite Creations?", a: "Studio works best with sites we build, because we set them up to connect. If you have an existing site, ask us whether it can be connected." },
   { q: "What is a request?", a: 'One thing you ask the assistant to do, like "add the Dec 18 clinic" or "write a blog post about flu shots". Need more in a month? Add 100 requests for $25 any time.' },
   { q: "Can the AI change my site without asking?", a: "Only if you set a rule that allows it. Otherwise every change waits for your approval, and every change can be undone." },
-  { q: "Can I get a person to help?", a: "Yes. Add Infinite Care to Studio AI or Pro for a monthly review, a named contact and human checks on risky changes." },
+  { q: "Can I get a person to help?", a: "Yes. Infinite Care is $295 a month. Add it to Studio AI or Pro, or use it on its own for any website, for a monthly review, a named contact and human checks on risky changes." },
 ];
 
 export const loopStages = [
