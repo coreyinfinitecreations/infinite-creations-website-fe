@@ -5,12 +5,14 @@ import { Home, ComingSoon, ViewOurWork, GetStarted, About, Services, Studio, Pri
 import "./App.css";
 import ClientPortal from "./pages/ClientPortal";
 import ScrollReveal from "./components/site/ScrollReveal";
+import ScrollToTop from "./components/site/ScrollToTop";
 import { WaitlistProvider } from "./components/site/WaitlistModal";
 
 function App() {
   return (
     <Router>
       <WaitlistProvider>
+      <ScrollToTop />
       <ScrollReveal />
       <Layout>
         <Routes>
