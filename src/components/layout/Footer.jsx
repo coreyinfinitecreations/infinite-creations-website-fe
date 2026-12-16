@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { SocialIcon } from "react-social-icons";
 import { CookieSettings } from "../index";
 import { WaitlistButton } from "../site/WaitlistModal";
@@ -7,21 +7,25 @@ import "./Footer.css";
 
 const Footer = () => {
   const [isCookieSettingsOpen, setIsCookieSettingsOpen] = useState(false);
+  const { pathname } = useLocation();
+  const hideCta = pathname === "/studio";
 
   return (
     <footer className="ic-footer">
       <div className="ic-wrap">
-        <div className="ic-footer-cta">
-          <h2>Ready to make the technology work for you?</h2>
-          <div className="ic-actions">
-            <Link to="/get-started" className="ic-btn ic-btn-primary">
-              Start with a Conversation
-            </Link>
-            <WaitlistButton className="ic-btn ic-btn-outline">
-              Join the Studio waitlist
-            </WaitlistButton>
+        {!hideCta ? (
+          <div className="ic-footer-cta">
+            <h2>Ready to make the technology work for you?</h2>
+            <div className="ic-actions">
+              <Link to="/get-started" className="ic-btn ic-btn-primary">
+                Start with a Conversation
+              </Link>
+              <WaitlistButton className="ic-btn ic-btn-outline">
+                Join the Studio waitlist
+              </WaitlistButton>
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div className="ic-footer-cols">
           <div>
