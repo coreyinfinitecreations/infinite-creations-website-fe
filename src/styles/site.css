@@ -49,34 +49,64 @@
 .ic-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .ic-list li{display:flex;gap:12px;align-items:flex-start;line-height:1.5}
 .ic-tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border:1px solid var(--line-strong);color:#666;margin-top:14px}
-.ic-soon{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#ff4444;color:#fff;padding:2px 6px;margin-left:6px;line-height:1.3}
+.ic-soon{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#ff4444;color:#fff;padding:3px 7px;margin-left:8px;line-height:1.3;vertical-align:middle}
+.ic-plan-note{display:block;margin-top:14px;font-size:13px;font-weight:600;color:#707070}
+.ic-cell.dark .ic-plan-note{color:#9ca3af}
+
+/* Studio page composition */
+.ic-studio-hero{padding-bottom:64px}
+.ic-studio-hero .ic-mock{margin-top:40px}
+.ic-studio-hero .ic-actions{margin-bottom:0}
+.ic-feature-spotlight{margin:40px 0 0;border:1px solid var(--ink)}
+.ic-feature-spotlight .ic-cell{border:0;margin:0;padding:32px 36px;max-width:none;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.ic-feature-spotlight-copy{flex:1 1 420px;min-width:0;max-width:640px}
+.ic-feature-spotlight .ic-h3{font-size:24px}
+.ic-feature-spotlight .ic-plan-note{margin-top:0;color:#9ca3af;align-self:flex-end}
+.ic-feature-grid{margin-top:0;border-top:0}
+.ic-control-band{padding-top:96px;padding-bottom:96px}
+.ic-control-grid{margin-top:40px;border-color:var(--ink-line)}
+.ic-control-grid .ic-cell{border-color:var(--ink-line);background:#111}
+.ic-faq-layout{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:48px 64px;align-items:start}
+.ic-faq-intro .ic-h2{margin-bottom:0}
+.ic-faq-layout .ic-faq{margin-top:0}
+.ic-actions-center{justify-content:center}
+.ic-studio-cta{padding-top:96px;padding-bottom:96px;background:linear-gradient(160deg,#1a1a1a 0%,#2a1515 55%,#1a1a1a 100%)}
+.ic-studio-cta .ic-lead{margin-left:auto;margin-right:auto}
+.ic-pricing-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.ic-pricing-head .ic-h2{max-width:720px}
+.ic-pricing-controls{margin-bottom:32px}
+.ic-plan-grid .ic-plan-popular{box-shadow:inset 0 0 0 2px #ff4444;position:relative;z-index:1}
+.ic-pricing-other{margin-top:48px}
+.ic-pricing-other > .ic-eyebrow{margin-bottom:16px}
+.ic-pricing-other .ic-rowbox{margin-bottom:24px}
+.ic-note{font-size:14px;color:#707070;margin:10px 0 0;line-height:1.5}
 
 /* Stages */
 .ic-stage-num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border:1px solid #ff4444;color:#cc3333;font-weight:700;font-size:13px;margin-bottom:16px;border-radius:50%}
 .ic-cell.dark .ic-stage-num{border-color:#ff6b6b;color:#ff6b6b}
 
 /* Studio mock */
-.ic-mock{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--ink-line);background:#111;color:#e5e7eb;text-align:left}
-.ic-mock-side{padding:20px;border-right:1px solid var(--ink-line);display:grid;gap:4px;align-content:start;font-size:14px}
-.ic-mock-side span{padding:8px 10px;color:#9ca3af}
-.ic-mock-side span.on{background:#222;color:#fff}
-.ic-mock-main{padding:24px;display:grid;gap:18px}
-.ic-bubble{background:#222;padding:14px 16px;font-size:15px;max-width:480px}
+.ic-mock{display:grid;grid-template-columns:200px 1fr;border:1px solid var(--ink-line);background:#111;color:#e5e7eb;text-align:left;box-shadow:0 24px 64px rgba(0,0,0,.35)}
+.ic-mock-side{padding:20px 16px;border-right:1px solid var(--ink-line);display:grid;gap:2px;align-content:start;font-size:14px;background:#0d0d0d}
+.ic-mock-side span{padding:10px 12px;color:#9ca3af;border-left:2px solid transparent}
+.ic-mock-side span.on{background:#1f1f1f;color:#fff;border-left-color:#ff4444;font-weight:600}
+.ic-mock-main{padding:28px;display:grid;gap:12px;align-content:start}
+.ic-mock-label{margin:0;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9ca3af}
+.ic-bubble{background:#222;padding:14px 16px;font-size:15px;max-width:520px;border-left:3px solid #ff4444;line-height:1.5}
 .ic-changes{border:1px solid var(--ink-line);background:#1a1a1a}
-.ic-changes div{padding:12px 16px;border-bottom:1px solid var(--ink-line);font-size:14px}
+.ic-changes div{padding:14px 16px;border-bottom:1px solid var(--ink-line);font-size:14px;line-height:1.5;color:#b8bcc4}
 .ic-changes div:last-child{border-bottom:0}
 .ic-changes b{color:#fff}
+.ic-mock-main > .ic-actions{margin-top:8px}
 
 /* Pricing */
-.ic-toggle{display:inline-flex;align-items:stretch;border:1px solid var(--line-strong);margin:0}
-.ic-pricing-controls{margin-bottom:32px}
+.ic-toggle{display:inline-flex;align-items:stretch;border:1px solid var(--line-strong);margin:0;flex:none}
 .ic-page .ic-toggle button{background:#fff;color:#444;border:0;border-radius:0;padding:10px 20px;font:600 14px 'Inter',sans-serif;transform:none;cursor:pointer}
 .ic-page .ic-toggle button:hover{transform:none;background:#f3f4f6}
 .ic-page .ic-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .ic-price{font-size:48px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1}
 .ic-price small{font-size:16px;font-weight:500;color:#707070;letter-spacing:0}
 .ic-dark .ic-price,.ic-cell.dark .ic-price{color:#fff}
-.ic-note{font-size:14px;color:#707070;margin:10px 0 0}
 .ic-cell.dark .ic-note{color:#9ca3af}
 .ic-rowbox{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);margin-bottom:32px}
 .ic-rowbox>div{padding:32px}
@@ -102,9 +132,15 @@
 .ic-err{color:#cc3333;font-size:13px}
 
 @media (max-width:900px){
-  .ic-grid-3,.ic-grid-4,.ic-grid-2,.ic-rowbox,.ic-care{grid-template-columns:1fr}
+  .ic-grid-3,.ic-grid-4,.ic-grid-2,.ic-rowbox,.ic-care,.ic-faq-layout{grid-template-columns:1fr}
   .ic-mock{grid-template-columns:1fr}.ic-mock-side{display:none}
   .ic-hero{padding:64px 0}.ic-section{padding:64px 0}
+  .ic-studio-hero{padding-bottom:48px}
+  .ic-studio-hero .ic-mock{margin-top:32px}
+  .ic-feature-spotlight .ic-cell{padding:28px 24px;display:block}
+  .ic-feature-spotlight .ic-plan-note{margin-top:14px}
+  .ic-control-band,.ic-studio-cta{padding-top:72px;padding-bottom:72px}
+  .ic-pricing-head{align-items:flex-start}
 }
 @media (max-width:520px){.ic-wrap{padding:0 20px}.ic-lead{font-size:18px}.ic-price{font-size:40px}}
 
