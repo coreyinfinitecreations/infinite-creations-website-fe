@@ -142,13 +142,14 @@ export default function ClientPortal() {
   const recovering = useRef(null);
   const workspaceIdentity =
     workspace?.user?.id || workspace?.user?.email || '';
-  // Overview and Care & Optimization belong to plans that include Care.
+  // Care & Optimization belongs to plans that include Care. Overview is
+  // always available after login so balances due are on the home page.
   const hasCare = !!care?.plan?.includes_care;
   const visibleTabs = portalTabs.filter(
-    (item) => !careTabs.includes(item) || hasCare
+    (item) => item === 'overview' || !careTabs.includes(item) || hasCare
   );
   useEffect(() => {
-    if (care && !hasCare && careTabs.includes(tab)) setTab('projects');
+    if (care && !hasCare && tab === 'care') setTab('overview');
   }, [care, hasCare, tab]);
 
   useEffect(() => {
@@ -531,12 +532,12 @@ export default function ClientPortal() {
         )}
       </nav>
       {notices}
-      {careTabs.includes(tab) && !care && (
+      {tab === 'care' && !care && (
         <p role="status" className="portal-empty">
           Loading your dashboard…
         </p>
       )}
-      {tab === 'overview' && hasCare && (
+      {tab === 'overview' && (
         <OverviewPanel
           busy={busy}
           onMonth={(m) => run(() => loadCare(m))}

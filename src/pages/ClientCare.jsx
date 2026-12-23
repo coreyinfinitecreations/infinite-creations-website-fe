@@ -1,5 +1,10 @@
 import { useState } from 'react';
 import { api } from '../lib/clientApi';
+import {
+  currentDueInvoice,
+  dueInvoiceNote,
+  invoiceMoney,
+} from '../lib/dueInvoices';
 
 const money = (cents) =>
   new Intl.NumberFormat('en-US', {
@@ -111,23 +116,72 @@ function monthTitle(care) {
   return care.months.find((m) => m.key === care.month)?.label || '';
 }
 
+function dueDate(value) {
+  if (!value) return 'a date to be confirmed';
+  return day(value.length === 10 ? `${value}T12:00:00` : value);
+}
+
+function BalancesDueCard({ workspace, go }) {
+  const invoice = currentDueInvoice(
+    workspace.invoices || [],
+    workspace.billingAccounts || []
+  );
+  const note = invoice ? dueInvoiceNote(invoice, dueDate) : null;
+  return (
+    <section className="cd-card cd-due" aria-labelledby="due-invoices-heading">
+      <div className="cd-card-head">
+        <h3 id="due-invoices-heading">Balances due</h3>
+        <button type="button" onClick={() => go('invoices')}>
+          View invoices
+        </button>
+      </div>
+      {invoice && note ? (
+        <div className="cd-due-balance">
+          <p className="cd-due-amount">
+            {invoiceMoney(invoice.amount_due, invoice.currency)}
+          </p>
+          <p
+            className={
+              note.kind === 'past_due'
+                ? 'cd-due-past'
+                : note.kind === 'autopay'
+                  ? 'cd-due-autopay'
+                  : 'cd-due-note'
+            }
+          >
+            {note.text}
+          </p>
+        </div>
+      ) : (
+        <p className="cd-empty cd-due-empty">
+          When an invoice is issued, it will appear here with its due date.
+        </p>
+      )}
+    </section>
+  );
+}
+
 export function OverviewPanel({ care, workspace, go, onMonth, busy }) {
   const name = workspace.clients[0]?.name || '';
   const company = workspace.clients[0]?.company || name;
+  const hasCare = !!care?.plan?.includes_care;
   const g = care?.gbp;
   const u = care?.uptime;
   return (
     <div className="cd">
       <div className="cd-head">
         <div>
-          <p className="cd-eyebrow">Monthly report · {care ? monthTitle(care) : ''}</p>
+          <p className="cd-eyebrow">
+            {hasCare ? `Monthly report · ${monthTitle(care)}` : 'Your account'}
+          </p>
           <h2>{company}</h2>
           {care?.plan && <p className="cd-sub">{care.plan.name} plan</p>}
         </div>
-        <Period care={care} onMonth={onMonth} busy={busy} />
+        <Period care={hasCare ? care : null} onMonth={onMonth} busy={busy} />
       </div>
+      <BalancesDueCard workspace={workspace} go={go} />
       <Loading care={care} />
-      {care && (
+      {hasCare && (
         <>
           <section className="cd-kpis" aria-label="Key metrics">
             <Kpi
