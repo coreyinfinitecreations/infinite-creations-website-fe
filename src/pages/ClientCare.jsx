@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { api } from '../lib/clientApi';
 import {
+  canPayInvoice,
+  canSchedulePayment,
   currentDueInvoice,
   dueInvoiceNote,
   invoiceMoney,
@@ -151,6 +153,28 @@ function BalancesDueCard({ workspace, go }) {
           >
             {note.text}
           </p>
+          {canPayInvoice(invoice) && (
+            <div className="cd-due-actions">
+              <a
+                className="cd-due-pay"
+                href={invoice.hosted_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Pay now
+              </a>
+              {canSchedulePayment(invoice) && (
+                <a
+                  className="cd-due-schedule"
+                  href={invoice.hosted_url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Schedule payment
+                </a>
+              )}
+            </div>
+          )}
         </div>
       ) : (
         <p className="cd-empty cd-due-empty">

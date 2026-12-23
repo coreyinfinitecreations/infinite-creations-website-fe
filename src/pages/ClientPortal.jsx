@@ -465,6 +465,9 @@ export default function ClientPortal() {
       </section>
     );
 
+  const helloName = firstName(
+    workspace.clients[0]?.name || workspace.user.name
+  );
   return (
     <section className="client-portal">
       {workspace.user.viewAs && (
@@ -479,7 +482,7 @@ export default function ClientPortal() {
       <header className="portal-heading">
         <div>
           <span className="portal-eyebrow">YOUR CLIENT SPACE</span>
-          <h1>Hello, {workspace.clients[0]?.name || workspace.user.name}.</h1>
+          <h1>Hello{helloName ? `, ${helloName}` : ''}.</h1>
           <p>Here’s what we’re creating together.</p>
         </div>
         <button

@@ -1,6 +1,12 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { currentDueInvoice, dueInvoiceNote, dueInvoices } from './dueInvoices.js';
+import {
+  canPayInvoice,
+  canSchedulePayment,
+  currentDueInvoice,
+  dueInvoiceNote,
+  dueInvoices,
+} from './dueInvoices.js';
 
 const now = Date.parse('2026-06-15T12:00:00-05:00');
 const invoice = (overrides) => ({
@@ -91,5 +97,31 @@ describe('due invoices card', () => {
       now
     );
     assert.equal(current?.stripe_id, 'in_current');
+  });
+
+  it('offers pay now and schedule payment only without autopay', () => {
+    const due = dueInvoices([invoice()], [], now)[0];
+    const autopay = dueInvoices(
+      [invoice({ client_id: 'c2' })],
+      [{ client_id: 'c2', autopay_state: 'enabled' }],
+      now
+    )[0];
+    const past = dueInvoices(
+      [invoice({ due_at: '2026-06-01T04:59:59.000Z' })],
+      [],
+      now
+    )[0];
+    const tomorrow = dueInvoices(
+      [invoice({ due_at: '2026-06-16T12:00:00-05:00' })],
+      [],
+      now
+    )[0];
+    assert.equal(canPayInvoice(due), true);
+    assert.equal(canSchedulePayment(due, now), true);
+    assert.equal(canPayInvoice(autopay), false);
+    assert.equal(canSchedulePayment(autopay, now), false);
+    assert.equal(canPayInvoice(past), true);
+    assert.equal(canSchedulePayment(past, now), false);
+    assert.equal(canSchedulePayment(tomorrow, now), false);
   });
 });

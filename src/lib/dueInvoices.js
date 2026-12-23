@@ -60,6 +60,22 @@ export function dueInvoiceNote(invoice, formatDate) {
   };
 }
 
+/** Manual pay actions on the Stripe hosted invoice page. */
+export function canPayInvoice(invoice) {
+  return !invoice.autopay && !!invoice.hosted_url;
+}
+
+/**
+ * Stripe scheduled payments are unavailable same day, next day, or past due.
+ * https://docs.stripe.com/invoicing/hosted-invoice-page/scheduled-payments
+ */
+export function canSchedulePayment(invoice, now = Date.now()) {
+  if (!canPayInvoice(invoice) || !invoice.due_at) return false;
+  const due = Date.parse(invoice.due_at);
+  if (!Number.isFinite(due)) return false;
+  return due - now >= 2 * 24 * 60 * 60 * 1000;
+}
+
 export function invoiceMoney(amount, currency = 'usd') {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(
     amount /
