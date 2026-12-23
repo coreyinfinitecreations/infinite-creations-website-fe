@@ -576,7 +576,8 @@
 }
 .cd-due-empty { padding: 8px 28px 28px; }
 .cd-due-balance { padding: 4px 28px 28px; }
-.cd-due-amount {
+.cd-due-amount,
+.client-portal p.cd-due-amount {
   margin: 0;
   font-size: 40px;
   font-weight: 800;
