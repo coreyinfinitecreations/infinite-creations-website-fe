@@ -565,7 +565,72 @@
 .cd-stat { font-size: 28px; font-weight: 700; color: #000; }
 .cd-foot { margin: 0; font-size: 13px; color: #666; }
 .cd-empty { margin: 0; font-size: 14px; color: #666; }
-@media (max-width: 640px) { .cd h2 { font-size: 30px; } .cd-card { padding: 20px; } }
+.cd-due { gap: 0; padding: 0; overflow: hidden; }
+.cd-due .cd-card-head {
+  padding: 22px 28px 8px;
+  align-items: center;
+}
+.cd-due .cd-card-head button {
+  font-size: 13px;
+  padding: 8px 12px;
+}
+.cd-due-empty { padding: 8px 28px 28px; }
+.cd-due-balance { padding: 4px 28px 28px; }
+.cd-due-amount,
+.client-portal p.cd-due-amount {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #000;
+  line-height: 1.1;
+}
+.cd-due-note,
+.cd-due-autopay,
+.cd-due-past {
+  margin: 10px 0 0;
+  font-size: 16px;
+  color: #666;
+}
+.cd-due-autopay { color: #1e7e34; font-weight: 600; }
+.cd-due-past { color: #cc3333; font-weight: 700; }
+.cd-due-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.cd-due-pay,
+.cd-due-schedule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cd-due-pay,
+.client-portal a.cd-due-pay,
+.client-portal a.cd-due-pay:hover {
+  background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+  color: #fff;
+  border: 1px solid #cc3333;
+}
+.cd-due-pay:hover,
+.client-portal a.cd-due-pay:hover {
+  color: #fff;
+  background: #cc3333;
+}
+.cd-due-schedule {
+  background: #fff;
+  color: #213547;
+  border: 1px solid #d1d5db;
+}
+.cd-due-schedule:hover { border-color: #cc3333; color: #cc3333; }
+@media (max-width: 640px) { .cd h2 { font-size: 30px; } .cd-card { padding: 20px; } .cd-due { padding: 0; } .cd-due .cd-card-head, .cd-due-balance, .cd-due-empty { padding-left: 20px; padding-right: 20px; } .cd-due-amount { font-size: 32px; } }
 
 .cd-health { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; font-size: 14px; }
 .cd-health li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e9ecef; }
